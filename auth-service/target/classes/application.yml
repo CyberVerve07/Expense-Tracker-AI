@@ -1,0 +1,42 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: lumina-auth-service
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/authdb;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE}
+    username: ${DATABASE_USER:sa}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:your-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:your-google-client-secret}
+            scope:
+              - email
+              - profile
+          github:
+            client-id: ${GITHUB_CLIENT_ID:your-github-client-id}
+            client-secret: ${GITHUB_CLIENT_SECRET:your-github-client-secret}
+            scope:
+              - user:email
+              - read:user
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  jwt:
+    # Base64-encoded 256-bit+ secret (override in production via JWT_SECRET)
+    secret: ${JWT_SECRET:bHVtaW5hLWxlZGdlci0yMDI3LXF1YW50dW0tc2VjcmV0LWtleS1mb3Itand0LXRva2VuLXNpZ25pbmc=}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
