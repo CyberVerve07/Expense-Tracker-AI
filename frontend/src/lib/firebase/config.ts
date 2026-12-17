@@ -1,5 +1,4 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
@@ -27,6 +26,5 @@ if (typeof window !== 'undefined') {
 }
 
 const app = isFirebaseConfigured ? (getApps().length > 0 ? getApp() : initializeApp(firebaseConfig)) : null;
-export const auth = app ? getAuth(app) : null;
 export const db = app ? getFirestore(app) : null;
 export { app };
