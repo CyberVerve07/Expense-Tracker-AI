@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { User as FirebaseUser } from 'firebase/auth';
+import { AuthUser } from '@/lib/auth/spring-auth';
 import { saveUserData } from '@/lib/firebase/db';
 
 export interface Expense {
@@ -32,12 +32,8 @@ interface QuantumState {
   goals: Goal[];
   userProfile: UserProfile;
   zenMode: boolean;
-  user: {
-    uid: string;
-    email: string | null;
-    displayName: string | null;
-    photoURL: string | null;
-  } | null;
+  user: AuthUser | null;
+  token: string | null;
   isSyncing: boolean;
   
   addExpense: (expense: Omit<Expense, 'id'>) => void;
@@ -46,7 +42,8 @@ interface QuantumState {
   updateGoalProgress: (id: string, amount: number) => void;
   addXP: (amount: number) => void;
   toggleZenMode: () => void;
-  setUser: (user: FirebaseUser | null) => void;
+  setAuth: (user: AuthUser | null, token: string | null) => void;
+  logout: () => void;
   syncToCloud: () => Promise<void>;
   setCloudData: (data: { expenses: Expense[], goals: Goal[], userProfile?: UserProfile }) => void;
 }
@@ -66,16 +63,12 @@ export const useQuantumStore = create<QuantumState>()(
       userProfile: { xp: 0, level: 1, tier: 'Quantum Initiate' },
       zenMode: false,
       user: null,
+      token: null,
       isSyncing: false,
 
-      setUser: (user) => set({ 
-        user: user ? {
-          uid: user.uid,
-          email: user.email,
-          displayName: user.displayName,
-          photoURL: user.photoURL
-        } : null 
-      }),
+      setAuth: (user, token) => set({ user, token }),
+
+      logout: () => set({ user: null, token: null }),
 
       setCloudData: (data) => set((state) => ({
         expenses: data.expenses || state.expenses,
@@ -84,12 +77,11 @@ export const useQuantumStore = create<QuantumState>()(
       })),
 
       syncToCloud: async () => {
-        const { user, expenses, goals, userProfile } = get();
-        if (user) {
+        const { user, expenses, goals } = get();
+        if (user?.id) {
           set({ isSyncing: true });
           try {
-            await saveUserData(user.uid, { expenses, goals });
-            // Note: In a real app we'd sync userProfile too, keeping it simple
+            await saveUserData(user.id, { expenses, goals });
           } catch (e) {
             console.error("Cloud sync failed", e);
           } finally {
@@ -172,7 +164,8 @@ export const useQuantumStore = create<QuantumState>()(
         goals: state.goals,
         userProfile: state.userProfile,
         zenMode: state.zenMode,
-        // We don't persist 'user' or 'isSyncing' to localStorage to force fresh auth check
+        user: state.user,
+        token: state.token,
       }),
     }
   )
