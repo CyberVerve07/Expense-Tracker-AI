@@ -2,8 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
-import { ShieldCheck, Mail, Lock, User, ArrowRight, Loader2, Github } from "lucide-react";
+import { ShieldCheck, Mail, Lock, User, ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useQuantumStore } from "@/store/quantum-store";
@@ -14,7 +13,7 @@ import {
   registerWithEmail,
 } from "@/lib/auth/spring-auth";
 import { useToast } from "@/hooks/use-toast";
-import ZenBackground from "@/components/quantum/zen-background";
+import { AuthShell, NeonIconBox, OAuthButtonGroup } from "@/components/atomic";
 
 function LoginContent() {
   const { user, setAuth } = useQuantumStore();
@@ -91,21 +90,12 @@ function LoginContent() {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden mesh-gradient text-slate-100">
-      <ZenBackground />
-
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="w-full max-w-md relative z-10"
-      >
-        <div className="p-7 md:p-9 rounded-3xl glass-card border border-white/15 shadow-[0_24px_80px_-12px_rgba(6,182,212,0.25)] space-y-6">
+    <AuthShell>
           {/* Header */}
           <div className="flex flex-col items-center text-center space-y-3">
-            <div className="p-3.5 rounded-2xl bg-cyan-500/15 border border-cyan-400/30">
-              <ShieldCheck className="h-8 w-8 text-cyan-300" />
-            </div>
+            <NeonIconBox tone="cyan" size="lg">
+              <ShieldCheck className="h-8 w-8" />
+            </NeonIconBox>
             <div>
               <h1 className="text-3xl font-outfit font-black tracking-tight">
                 QUANTUM <span className="text-gradient-cyan">AUTH</span>
@@ -209,32 +199,8 @@ function LoginContent() {
           </div>
 
           {/* OAuth2 Buttons */}
-          <div className="grid grid-cols-2 gap-3">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => handleOAuthLogin("google")}
-              className="h-11 rounded-xl bg-slate-900/75 border-white/15 hover:bg-white/10 text-slate-100 gap-2 font-semibold"
-            >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.2 14.7 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12S6.6 21.8 12 21.8c6.9 0 9.6-4.8 9.6-7.3 0-.5-.1-.9-.1-1.3H12z"/>
-              </svg>
-              Google
-            </Button>
-
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => handleOAuthLogin("github")}
-              className="h-11 rounded-xl bg-slate-900/75 border-white/15 hover:bg-white/10 text-slate-100 gap-2 font-semibold"
-            >
-              <Github className="w-4 h-4" />
-              GitHub
-            </Button>
-          </div>
-        </div>
-      </motion.div>
-    </div>
+          <OAuthButtonGroup onOAuthLogin={handleOAuthLogin} />
+    </AuthShell>
   );
 }
 
