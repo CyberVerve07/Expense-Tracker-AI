@@ -8,7 +8,6 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { Sparkles, LayoutDashboard, Calendar, Wind, Star, LogIn, LogOut, Cloud, Command } from 'lucide-react';
 import { useQuantumStore } from '@/store/quantum-store';
-import { logout } from '@/lib/firebase/auth';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import CommandPalette from '@/components/quantum/command-palette';
@@ -21,7 +20,7 @@ const navigation = [
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, userProfile, zenMode, toggleZenMode, isSyncing } = useQuantumStore();
+  const { user, userProfile, zenMode, toggleZenMode, isSyncing, logout } = useQuantumStore();
   const { toast } = useToast();
   const [commandOpen, setCommandOpen] = useState(false);
 
@@ -29,9 +28,9 @@ export default function Header() {
     router.push("/login");
   };
 
-  const handleLogout = async () => {
-    await logout();
-    toast({ title: "Local Protocol Active", description: "You are now in offline draft mode." });
+  const handleLogout = () => {
+    logout();
+    toast({ title: "Signed Out", description: "You are now in local offline mode." });
   };
 
   return (
@@ -102,10 +101,12 @@ export default function Header() {
            {user ? (
              <div className="flex items-center gap-3">
                <div className="relative h-9 w-9 rounded-full overflow-hidden border-2 border-cyan-400/50 shadow-[0_0_10px_rgba(34,211,238,0.3)]">
-                 {user.photoURL ? (
-                    <Image src={user.photoURL} alt={user.displayName || "User"} fill className="object-cover" />
+                 {user.avatarUrl ? (
+                    <Image src={user.avatarUrl} alt={user.name || "User"} fill className="object-cover" />
                  ) : (
-                    <div className="w-full h-full bg-primary flex items-center justify-center text-xs font-bold">{user.displayName?.[0]}</div>
+                    <div className="w-full h-full bg-cyan-500/20 text-cyan-200 flex items-center justify-center text-xs font-bold">
+                      {(user.name?.[0] || user.email?.[0] || "U").toUpperCase()}
+                    </div>
                  )}
                </div>
                <Button
