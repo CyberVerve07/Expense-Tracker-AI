@@ -18,10 +18,10 @@ import ZenBackground from '@/components/quantum/zen-background';
 
 export default function DashboardPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-transparent relative z-10">
+    <div className="flex flex-col min-h-screen mesh-gradient relative z-10">
       <ZenBackground />
       <Header />
-      <main className="flex-1 container py-8">
+      <main className="flex-1 container pt-24 pb-12 px-4">
         <Suspense fallback={<DashboardFallback />}>
           <Dashboard />
         </Suspense>

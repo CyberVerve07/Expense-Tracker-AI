@@ -38,8 +38,8 @@ const categoryColors = {
 
 export default function GoalTracker() {
   const [goals, setGoals] = useState<Goal[]>([
-    { id: '1', title: 'Emergency Fund', targetAmount: 50000, currentAmount: 25000, category: 'savings', deadline: '2026-12-31' },
-    { id: '2', title: 'New Laptop', targetAmount: 80000, currentAmount: 40000, category: 'savings', deadline: '2026-06-30' },
+    { id: '1', title: 'Emergency Fund', targetAmount: 50000, currentAmount: 25000, category: 'savings', deadline: '2027-12-31' },
+    { id: '2', title: 'New Laptop', targetAmount: 80000, currentAmount: 40000, category: 'savings', deadline: '2027-06-30' },
   ]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [newGoal, setNewGoal] = useState({

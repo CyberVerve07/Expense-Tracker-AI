@@ -10,66 +10,130 @@ import GoalTracker from './goal-tracker';
 import HabitTracker from './habit-tracker';
 import BudgetAlerts from './budget-alerts';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, BarChart3, PieChart, Activity, RefreshCw, ScanLine } from 'lucide-react';
+import { Sparkles, BarChart3, PieChart, Activity, RefreshCw, ScanLine, Compass, Wallet, Zap, Trophy } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import ReceiptScanner from './quantum/receipt-scanner';
 import SubscriptionMatrix from './quantum/subscription-matrix';
 import QuantumHologram from './quantum/quantum-hologram';
+import QuickExpenseLedger from './quantum/quick-expense-ledger';
+import AiForecast2027 from './quantum/ai-forecast-2027';
+import { useQuantumStore } from '@/store/quantum-store';
+import { Progress } from '@/components/ui/progress';
 
 export default function Dashboard() {
-    const [activeTab, setActiveTab] = useState('diary');
+    const [activeTab, setActiveTab] = useState('forecast');
+    const { expenses, userProfile } = useQuantumStore();
+
+    const totalSpend = expenses.reduce((sum, e) => sum + e.amount, 0);
+    const xpIntoLevel = userProfile.xp % 100;
     
     return (
-        <div className="w-full max-w-7xl mx-auto space-y-16 pb-24">
-            {/* Dashboard Header */}
+        <div className="w-full max-w-7xl mx-auto space-y-8 pb-20">
+            {/* 2027 Command Header + Telemetry Strip */}
             <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-center space-y-4"
+                className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 p-6 md:p-7 rounded-3xl glass-card border-white/10"
             >
-                <h1 className="text-4xl md:text-6xl font-black font-outfit tracking-tight text-gradient-cyan">
-                    Interactive Hub
-                </h1>
-                <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                    Manage your lifestyle intelligence from a single hovering command center.
-                </p>
+                <div className="space-y-3">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-300 text-xs font-bold uppercase tracking-wider">
+                        <Zap className="h-3.5 w-3.5" /> 2027 Command Center
+                    </div>
+                    <h1 className="text-3xl md:text-4xl font-black font-outfit tracking-tight text-gradient-cyan">
+                        Interactive Hub
+                    </h1>
+                    <p className="text-sm md:text-base text-slate-300 max-w-xl">
+                        Unified 2027 lifestyle intelligence — track expenses, habits, goals, and AI forecasts from one bento workspace.
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 min-w-0 lg:min-w-[440px]">
+                    <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                        <div className="flex items-center gap-2 text-white/40 text-[10px] font-black uppercase tracking-widest">
+                            <Wallet className="h-3.5 w-3.5 text-cyan-400" /> Logged Spend
+                        </div>
+                        <p className="text-2xl font-outfit font-black text-white mt-1">₹{totalSpend.toLocaleString()}</p>
+                        <p className="text-[11px] text-white/40">{expenses.length} entries</p>
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 col-span-2 sm:col-span-2">
+                        <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-white/40">
+                            <span className="flex items-center gap-1.5">
+                                <Trophy className="h-3.5 w-3.5 text-amber-400" /> LVL {userProfile.level} · {userProfile.tier}
+                            </span>
+                            <span className="text-cyan-300">{xpIntoLevel}/100 XP</span>
+                        </div>
+                        <Progress value={xpIntoLevel} className="h-2 mt-3 bg-white/10" />
+                        <p className="text-[11px] text-white/40 mt-2">Total {userProfile.xp} XP earned</p>
+                    </div>
+                </div>
             </motion.div>
 
-            {/* Top Stats Section */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
+            {/* Bento Grid: Quick Ledger + Trackers */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.15 }}
+                    className="lg:col-span-7"
+                >
+                    <QuickExpenseLedger />
+                </motion.div>
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.25 }}
+                    className="lg:col-span-5"
+                >
+                    <BudgetAlerts />
+                </motion.div>
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="lg:col-span-6"
+                >
                     <GoalTracker />
                 </motion.div>
-                <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 }}>
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.35 }}
+                    className="lg:col-span-6"
+                >
                     <HabitTracker />
-                </motion.div>
-                <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
-                    <BudgetAlerts />
                 </motion.div>
             </div>
 
             {/* Main Visualizer */}
             <motion.div 
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="rounded-[40px] glass-card p-1 md:p-8"
+                transition={{ delay: 0.4 }}
+                className="rounded-3xl glass-card p-5 md:p-7"
             >
                 <HeroSection />
             </motion.div>
 
             {/* AI Analysis Tabbed Area */}
-            <section className="space-y-10">
-                <div className="flex flex-col items-center gap-4">
+            <section className="space-y-8">
+                <div className="flex flex-col items-center gap-3">
                     <h2 className="text-3xl font-bold font-outfit flex items-center gap-3">
                         <Sparkles className="h-6 w-6 text-cyan-400" />
-                        AI Analysis Suite
+                        2027 AI Analysis Suite
                     </h2>
                     <div className="h-1 w-20 bg-gradient-to-r from-cyan-400 to-purple-600 rounded-full" />
                 </div>
 
                 <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                    <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-4 h-16 glass-card p-1.5 rounded-full overflow-hidden mb-12">
+                    <TabsList className="grid w-full max-w-3xl mx-auto grid-cols-5 h-13 glass-card p-1 rounded-full overflow-hidden mb-8">
+                        <TabsTrigger 
+                            value="forecast" 
+                            className="rounded-full h-full data-[state=active]:bg-emerald-500 data-[state=active]:text-black data-[state=active]:shadow-lg transition-all duration-300 gap-2 font-medium"
+                        >
+                            <Compass className="h-4 w-4" />
+                            <span className="hidden sm:inline">2027 Forecast</span>
+                        </TabsTrigger>
                         <TabsTrigger 
                             value="diary" 
                             className="rounded-full h-full data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-lg transition-all duration-300 gap-2 font-medium"
@@ -109,6 +173,9 @@ export default function Dashboard() {
                                 exit={{ opacity: 0, y: -20 }}
                                 transition={{ duration: 0.4 }}
                             >
+                                <TabsContent value="forecast" className="mt-0 ring-offset-background focus-visible:outline-none">
+                                    <AiForecast2027 />
+                                </TabsContent>
                                 <TabsContent value="diary" className="mt-0 ring-offset-background focus-visible:outline-none">
                                     <DiaryAnalysis />
                                 </TabsContent>

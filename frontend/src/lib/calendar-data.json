@@ -447,6 +447,206 @@
       "icon": "Sparkles",
       "category": "Observance",
       "description": "Last evening of the year."
+    },
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day",
+      "type": "holiday",
+      "icon": "Sparkles",
+      "category": "Restricted",
+      "description": "Gregorian new year opening the 2027 calendar."
+    },
+    {
+      "date": "2027-01-14",
+      "name": "Makar Sankranti / Pongal",
+      "type": "holiday",
+      "icon": "Sun",
+      "category": "Restricted",
+      "description": "Solar harvest festival widely observed across India."
+    },
+    {
+      "date": "2027-01-26",
+      "name": "Republic Day",
+      "type": "holiday",
+      "icon": "Flag",
+      "category": "Gazetted",
+      "description": "National holiday marking the adoption of the Constitution of India."
+    },
+    {
+      "date": "2027-02-11",
+      "name": "Vasant Panchami",
+      "type": "holiday",
+      "icon": "Palette",
+      "category": "Restricted",
+      "description": "Festival celebrating Saraswati Puja and the arrival of spring."
+    },
+    {
+      "date": "2027-03-06",
+      "name": "Maha Shivaratri",
+      "type": "holiday",
+      "icon": "Moon",
+      "category": "Gazetted",
+      "description": "Major Hindu festival honoring Lord Shiva."
+    },
+    {
+      "date": "2027-03-10",
+      "name": "Eid-ul-Fitr",
+      "type": "holiday",
+      "icon": "Moon",
+      "category": "Gazetted",
+      "description": "Celebration marking the end of Ramadan."
+    },
+    {
+      "date": "2027-03-22",
+      "name": "Holi",
+      "type": "holiday",
+      "icon": "Palette",
+      "category": "Gazetted",
+      "description": "Festival of colors celebrating spring and unity."
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Good Friday",
+      "type": "holiday",
+      "icon": "HeartHandshake",
+      "category": "Gazetted",
+      "description": "Christian observance commemorating the crucifixion of Jesus Christ."
+    },
+    {
+      "date": "2027-04-14",
+      "name": "Ambedkar Jayanti / Baisakhi",
+      "type": "holiday",
+      "icon": "Sparkles",
+      "category": "Observance",
+      "description": "Commemorating Dr. B.R. Ambedkar and harvest festivities."
+    },
+    {
+      "date": "2027-04-15",
+      "name": "Ram Navami",
+      "type": "holiday",
+      "icon": "Sun",
+      "category": "Gazetted",
+      "description": "Celebration of the birth of Lord Rama."
+    },
+    {
+      "date": "2027-05-01",
+      "name": "International Workers' Day",
+      "type": "event",
+      "icon": "Target",
+      "category": "Observance",
+      "description": "Global observance honoring workers and labor rights."
+    },
+    {
+      "date": "2027-05-17",
+      "name": "Eid-ul-Adha (Bakrid)",
+      "type": "holiday",
+      "icon": "Moon",
+      "category": "Gazetted",
+      "description": "Islamic festival of sacrifice and charity."
+    },
+    {
+      "date": "2027-05-20",
+      "name": "Buddha Purnima",
+      "type": "holiday",
+      "icon": "Sparkles",
+      "category": "Gazetted",
+      "description": "Commemorating the birth, enlightenment, and passing of Gautama Buddha."
+    },
+    {
+      "date": "2027-06-21",
+      "name": "International Yoga Day",
+      "type": "event",
+      "icon": "PersonStanding",
+      "category": "Observance",
+      "description": "Global celebration of mindfulness, breath, and physical wellness."
+    },
+    {
+      "date": "2027-07-16",
+      "name": "Muharram",
+      "type": "holiday",
+      "icon": "Moon",
+      "category": "Gazetted",
+      "description": "Islamic New Year observance."
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Independence Day",
+      "type": "holiday",
+      "icon": "Flag",
+      "category": "Gazetted",
+      "description": "National holiday celebrating India's independence."
+    },
+    {
+      "date": "2027-08-17",
+      "name": "Raksha Bandhan",
+      "type": "event",
+      "icon": "HeartHandshake",
+      "category": "Festival",
+      "description": "Celebration of the bond between siblings."
+    },
+    {
+      "date": "2027-08-25",
+      "name": "Janmashtami",
+      "type": "holiday",
+      "icon": "Sparkles",
+      "category": "Gazetted",
+      "description": "Celebration of the birth of Lord Krishna."
+    },
+    {
+      "date": "2027-09-04",
+      "name": "Ganesh Chaturthi",
+      "type": "holiday",
+      "icon": "PartyPopper",
+      "category": "Restricted",
+      "description": "Festival honoring Lord Ganesha."
+    },
+    {
+      "date": "2027-10-02",
+      "name": "Gandhi Jayanti",
+      "type": "holiday",
+      "icon": "Flag",
+      "category": "Gazetted",
+      "description": "National observance honoring Mahatma Gandhi."
+    },
+    {
+      "date": "2027-10-10",
+      "name": "Dussehra (Vijayadashami)",
+      "type": "holiday",
+      "icon": "Flame",
+      "category": "Gazetted",
+      "description": "Festival celebrating the victory of good over evil."
+    },
+    {
+      "date": "2027-10-29",
+      "name": "Diwali (Deepavali)",
+      "type": "holiday",
+      "icon": "Sparkles",
+      "category": "Gazetted",
+      "description": "Festival of lights, prosperity, and new financial beginnings."
+    },
+    {
+      "date": "2027-11-14",
+      "name": "Guru Nanak Jayanti",
+      "type": "holiday",
+      "icon": "Sparkles",
+      "category": "Gazetted",
+      "description": "Celebration of the birth of Guru Nanak Dev Ji."
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day",
+      "type": "holiday",
+      "icon": "Gift",
+      "category": "Gazetted",
+      "description": "Christian holiday celebrating the birth of Jesus Christ."
+    },
+    {
+      "date": "2027-12-31",
+      "name": "New Year's Eve",
+      "type": "event",
+      "icon": "Sparkles",
+      "category": "Observance",
+      "description": "Final evening of 2027 — year-end reflection and budget wrap."
     }
   ]
 }

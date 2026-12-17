@@ -5,11 +5,13 @@ import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-import { Sparkles, LayoutDashboard, Calendar, Wind, Star, LogIn, LogOut, Cloud } from 'lucide-react';
+import { useState } from 'react';
+import { Sparkles, LayoutDashboard, Calendar, Wind, Star, LogIn, LogOut, Cloud, Command } from 'lucide-react';
 import { useQuantumStore } from '@/store/quantum-store';
 import { logout } from '@/lib/firebase/auth';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
+import CommandPalette from '@/components/quantum/command-palette';
 
 const navigation = [
   { name: 'Calendar', href: '/', icon: Calendar },
@@ -21,6 +23,7 @@ export default function Header() {
   const router = useRouter();
   const { user, userProfile, zenMode, toggleZenMode, isSyncing } = useQuantumStore();
   const { toast } = useToast();
+  const [commandOpen, setCommandOpen] = useState(false);
 
   const handleLogin = () => {
     router.push("/login");
@@ -45,6 +48,9 @@ export default function Header() {
           </div>
           <span className="font-outfit font-bold tracking-tight text-gradient-cyan hidden sm:inline-block">
             AI Tracker
+          </span>
+          <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+            2027
           </span>
         </Link>
         
@@ -125,6 +131,17 @@ export default function Header() {
 
            <Button
              variant="ghost"
+             size="sm"
+             onClick={() => setCommandOpen(true)}
+             className="rounded-full px-3 gap-1.5 text-xs text-muted-foreground hover:text-cyan-300 hover:bg-cyan-500/10 border border-white/10"
+             title="Open Command Palette (Ctrl+K)"
+           >
+             <Command className="h-3.5 w-3.5" />
+             <span className="hidden sm:inline">K</span>
+           </Button>
+
+           <Button
+             variant="ghost"
              size="icon"
              onClick={toggleZenMode}
              className={cn("rounded-full transition-all duration-500 ml-1", zenMode ? "bg-cyan-400/20 text-cyan-400" : "text-muted-foreground hover:bg-white/10")}
@@ -133,6 +150,7 @@ export default function Header() {
            </Button>
         </div>
       </motion.nav>
+      <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
     </header>
   );
 }

@@ -31,38 +31,38 @@
     --radius: 0.75rem;
   }
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --background: 224 47% 5%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 188 94% 48%;
+    --primary-foreground: 222 47% 7%;
+    --secondary: 217 33% 15%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 68%;
+    --accent: 217 33% 18%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 188 94% 48%;
+    --chart-1: 188 94% 48%;
+    --chart-2: 160 84% 44%;
+    --chart-3: 258 90% 66%;
+    --chart-4: 38 92% 55%;
+    --chart-5: 330 85% 60%;
 
-    /* Lumina Ledger Custom Tokens */
-    --neon-cyan: 180 100% 50%;
-    --neon-purple: 270 100% 60%;
-    --neon-magenta: 300 100% 50%;
-    --glass-background: 0 0% 100% / 0.03;
-    --glass-border: 0 0% 100% / 0.08;
-    --cinematic-glow: 270 100% 60% / 0.15;
+    /* 2027 Aurora Obsidian Tokens */
+    --neon-cyan: 188 94% 52%;
+    --neon-purple: 258 90% 66%;
+    --neon-magenta: 320 90% 60%;
+    --glass-background: 222 47% 11% / 0.62;
+    --glass-border: 210 40% 98% / 0.12;
+    --cinematic-glow: 188 94% 52% / 0.18;
   }
 }
 
@@ -78,7 +78,11 @@
 
 @layer utilities {
   .glass-card {
-    @apply bg-[var(--glass-background)] backdrop-blur-xl border border-[var(--glass-border)] shadow-2xl;
+    background: linear-gradient(160deg, rgba(17, 25, 46, 0.78) 0%, rgba(9, 13, 26, 0.72) 100%);
+    @apply backdrop-blur-2xl border border-white/[0.12] shadow-[0_16px_48px_-12px_rgba(2,6,23,0.75)];
+  }
+
+  .glass-card:not(.fixed) {
     position: relative;
     overflow: hidden;
   }
@@ -86,24 +90,21 @@
   .glass-card::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 35%);
     pointer-events: none;
   }
 
   .neon-glow-cyan {
-    box-shadow: 0 0 20px -5px hsl(var(--neon-cyan) / 0.5);
+    box-shadow: 0 0 28px -6px hsl(var(--neon-cyan) / 0.45);
   }
 
   .neon-glow-purple {
-    box-shadow: 0 0 20px -5px hsl(var(--neon-purple) / 0.5);
+    box-shadow: 0 0 28px -6px hsl(var(--neon-purple) / 0.45);
   }
 
   .text-gradient-cyan {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[hsl(var(--neon-cyan))] to-[hsl(var(--neon-purple))];
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-400;
   }
 
   .animate-pulse-slow {
@@ -116,12 +117,12 @@
   }
 
   .mesh-gradient {
-    background-color: #050505;
-    background-image: 
-      radial-gradient(at 20% 10%, hsla(180, 100%, 50%, 0.1) 0, transparent 40%), 
-      radial-gradient(at 80% 20%, hsla(270, 100%, 60%, 0.1) 0, transparent 40%), 
-      radial-gradient(at 50% 50%, hsla(300, 100%, 50%, 0.05) 0, transparent 60%),
-      radial-gradient(at 0% 90%, hsla(180, 100%, 50%, 0.05) 0, transparent 40%);
+    background-color: #060913;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% 0%, rgba(6, 182, 212, 0.16) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 85% 10%, rgba(99, 102, 241, 0.16) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 60%, rgba(16, 185, 129, 0.08) 0%, transparent 65%),
+      radial-gradient(ellipse 80% 40% at 20% 100%, rgba(139, 92, 246, 0.12) 0%, transparent 60%);
   }
 
   .shimmer {

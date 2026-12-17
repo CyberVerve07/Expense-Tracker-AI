@@ -9,8 +9,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
 export const metadata: Metadata = {
-  title: 'Yearly Tracker 2026',
-  description: 'Your personal AI assistant for a productive and balanced life.',
+  title: 'Yearly Tracker 2027 — AI Expense & Lifestyle OS',
+  description: 'Your personal 2027 AI assistant for a productive, financially balanced life.',
 };
 
 export default function RootLayout({
