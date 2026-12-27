@@ -72,73 +72,73 @@ type SeasonTheme = {
 
 const seasonThemes: Record<Season, SeasonTheme> = {
   winter: {
-    card: "bg-gradient-to-br from-sky-950/75 via-slate-900/80 to-indigo-950/70 border-sky-400/25 shadow-[0_16px_48px_-12px_rgba(56,189,248,0.22)]",
-    accent: "text-sky-300",
-    headerBg: "from-sky-900/50 to-slate-900/70",
-    dayHover: "hover:bg-sky-500/15 hover:border-sky-400/40",
-    todayRing: "border-sky-400 ring-2 ring-sky-400/40 bg-sky-500/10",
+    card: "bg-gradient-to-br from-sky-50 via-white to-blue-50/80 border-sky-200/90 shadow-sm",
+    accent: "text-sky-700",
+    headerBg: "from-sky-50 to-blue-50",
+    dayHover: "hover:bg-sky-50 hover:border-sky-300",
+    todayRing: "border-blue-500 ring-2 ring-blue-500/25 bg-blue-50/60",
     label: "❄️ Shishir — Winter",
     summary: "The season of deep focus. Cold mornings, warm study sessions, and year-end financial planning.",
     icon: <Snowflake className="h-4 w-4" />,
-    particles: "bg-sky-400",
-    accentColor: "#38bdf8",
+    particles: "bg-sky-500",
+    accentColor: "#0284c7",
   },
   spring: {
-    card: "bg-gradient-to-br from-emerald-950/75 via-slate-900/80 to-teal-950/70 border-emerald-400/25 shadow-[0_16px_48px_-12px_rgba(52,211,153,0.22)]",
-    accent: "text-emerald-300",
-    headerBg: "from-emerald-900/50 to-teal-900/70",
-    dayHover: "hover:bg-emerald-500/15 hover:border-emerald-400/40",
-    todayRing: "border-emerald-400 ring-2 ring-emerald-400/40 bg-emerald-500/10",
+    card: "bg-gradient-to-br from-emerald-50 via-white to-teal-50/80 border-emerald-200/90 shadow-sm",
+    accent: "text-emerald-700",
+    headerBg: "from-emerald-50 to-teal-50",
+    dayHover: "hover:bg-emerald-50 hover:border-emerald-300",
+    todayRing: "border-emerald-500 ring-2 ring-emerald-500/25 bg-emerald-50/60",
     label: "🌸 Vasant — Spring",
     summary: "A cycle of rebirth. Holi celebrations, new beginnings, and cultural energy at its peak.",
     icon: <Sparkles className="h-4 w-4" />,
-    particles: "bg-emerald-400",
-    accentColor: "#34d399",
+    particles: "bg-emerald-500",
+    accentColor: "#059669",
   },
   summer: {
-    card: "bg-gradient-to-br from-amber-950/75 via-slate-900/80 to-orange-950/70 border-amber-400/25 shadow-[0_16px_48px_-12px_rgba(251,146,60,0.22)]",
-    accent: "text-amber-300",
-    headerBg: "from-amber-900/50 to-orange-900/70",
-    dayHover: "hover:bg-amber-500/15 hover:border-amber-400/40",
-    todayRing: "border-amber-400 ring-2 ring-amber-400/40 bg-amber-500/10",
+    card: "bg-gradient-to-br from-amber-50 via-white to-orange-50/80 border-amber-200/90 shadow-sm",
+    accent: "text-amber-700",
+    headerBg: "from-amber-50 to-orange-50",
+    dayHover: "hover:bg-amber-50 hover:border-amber-300",
+    todayRing: "border-amber-500 ring-2 ring-amber-500/25 bg-amber-50/60",
     label: "☀️ Grishma — Summer",
     summary: "Peak solar energy. Beat the heat expenses, manage AC bills, and plan summer retreats wisely.",
     icon: <Flame className="h-4 w-4" />,
-    particles: "bg-amber-400",
-    accentColor: "#fbbf24",
+    particles: "bg-amber-500",
+    accentColor: "#d97706",
   },
   monsoon: {
-    card: "bg-gradient-to-br from-indigo-950/75 via-slate-900/80 to-violet-950/70 border-indigo-400/25 shadow-[0_16px_48px_-12px_rgba(129,140,248,0.22)]",
-    accent: "text-indigo-300",
-    headerBg: "from-indigo-900/50 to-violet-900/70",
-    dayHover: "hover:bg-indigo-500/15 hover:border-indigo-400/40",
-    todayRing: "border-indigo-400 ring-2 ring-indigo-400/40 bg-indigo-500/10",
+    card: "bg-gradient-to-br from-indigo-50 via-white to-violet-50/80 border-indigo-200/90 shadow-sm",
+    accent: "text-indigo-700",
+    headerBg: "from-indigo-50 to-violet-50",
+    dayHover: "hover:bg-indigo-50 hover:border-indigo-300",
+    todayRing: "border-indigo-500 ring-2 ring-indigo-500/25 bg-indigo-50/60",
     label: "🌧️ Varsha — Monsoon",
     summary: "Reflective rains. India's Independence celebrations, cozy indoor days, and budget mindfulness.",
     icon: <Droplets className="h-4 w-4" />,
-    particles: "bg-indigo-400",
-    accentColor: "#818cf8",
+    particles: "bg-indigo-500",
+    accentColor: "#4f46e5",
   },
   autumn: {
-    card: "bg-gradient-to-br from-rose-950/75 via-slate-900/80 to-fuchsia-950/70 border-rose-400/25 shadow-[0_16px_48px_-12px_rgba(251,113,133,0.22)]",
-    accent: "text-rose-300",
-    headerBg: "from-rose-900/50 to-pink-900/70",
-    dayHover: "hover:bg-rose-500/15 hover:border-rose-400/40",
-    todayRing: "border-rose-400 ring-2 ring-rose-400/40 bg-rose-500/10",
+    card: "bg-gradient-to-br from-rose-50 via-white to-pink-50/80 border-rose-200/90 shadow-sm",
+    accent: "text-rose-700",
+    headerBg: "from-rose-50 to-pink-50",
+    dayHover: "hover:bg-rose-50 hover:border-rose-300",
+    todayRing: "border-rose-500 ring-2 ring-rose-500/25 bg-rose-50/60",
     label: "🍁 Sharad — Autumn",
     summary: "Festive harvest! From Navratri to Diwali — the grandest spending and celebration season.",
     icon: <Leaf className="h-4 w-4" />,
-    particles: "bg-rose-400",
-    accentColor: "#fb7185",
+    particles: "bg-rose-500",
+    accentColor: "#e11d48",
   },
 };
 
 const categoryBadgeStyles: Record<EventCategory, string> = {
-  Gazetted: "bg-rose-500/20 text-rose-400 border-rose-500/40",
-  Restricted: "bg-amber-500/20 text-amber-400 border-amber-500/40",
-  Festival: "bg-purple-500/20 text-purple-400 border-purple-500/40",
-  Observance: "bg-cyan-500/20 text-cyan-400 border-cyan-500/40",
-  Season: "bg-emerald-500/20 text-emerald-400 border-emerald-500/40",
+  Gazetted: "bg-rose-50 text-rose-700 border-rose-200",
+  Restricted: "bg-amber-50 text-amber-700 border-amber-200",
+  Festival: "bg-violet-50 text-violet-700 border-violet-200",
+  Observance: "bg-sky-50 text-sky-700 border-sky-200",
+  Season: "bg-emerald-50 text-emerald-700 border-emerald-200",
 };
 
 const getSeason = (month: number): Season => {
@@ -329,22 +329,22 @@ export default function CalendarView() {
                     {theme.label}
                   </Badge>
                   <div className={cn("h-1.5 w-1.5 rounded-full animate-pulse", theme.particles)} />
-                  <span className="text-sm font-outfit font-medium text-white/50 uppercase tracking-widest">
+                  <span className="text-sm font-outfit font-semibold text-slate-500 uppercase tracking-widest">
                     {currentYear} Calendar
                   </span>
                 </div>
                 <div className="space-y-2">
-                  <h2 className="text-4xl md:text-5xl font-black font-outfit tracking-tight text-white">
+                  <h2 className="text-4xl md:text-5xl font-black font-outfit tracking-tight text-slate-900">
                     {monthNames[currentMonth]}
                   </h2>
-                  <p className={cn("max-w-xl text-sm md:text-base leading-relaxed font-outfit", theme.accent)}>
+                  <p className={cn("max-w-xl text-sm md:text-base leading-relaxed font-outfit font-medium", theme.accent)}>
                     {theme.summary}
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-1 bg-black/30 p-1.5 rounded-full border border-white/10 backdrop-blur-3xl">
+                <div className="flex items-center gap-1 bg-white/90 p-1.5 rounded-full border border-slate-200 shadow-sm">
                   {[2026, 2027].map((yr) => (
                     <Button
                       key={yr}
@@ -352,10 +352,10 @@ export default function CalendarView() {
                       size="sm"
                       onClick={() => handleYearSwitch(yr)}
                       className={cn(
-                        "rounded-full px-4 h-10 font-outfit font-bold text-xs transition-all",
+                        "rounded-full px-4 h-9 font-outfit font-bold text-xs transition-all",
                         currentYear === yr
-                          ? "bg-white/15 text-white shadow-inner"
-                          : "text-white/40 hover:text-white"
+                          ? "bg-slate-900 text-white shadow-sm"
+                          : "text-slate-500 hover:text-slate-900"
                       )}
                     >
                       {yr}
@@ -365,20 +365,20 @@ export default function CalendarView() {
                     variant="ghost"
                     size="sm"
                     onClick={handleJumpToday}
-                    className="rounded-full px-3 h-10 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/10"
+                    className="rounded-full px-3 h-9 text-xs font-semibold text-blue-600 hover:bg-blue-50"
                   >
                     Today
                   </Button>
                 </div>
 
-                <div className="flex items-center gap-1.5 bg-slate-950/60 p-1.5 rounded-full border border-white/10 backdrop-blur-xl">
-                  <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full hover:bg-white/10" onClick={handlePrevMonth}>
+                <div className="flex items-center gap-1.5 bg-white/90 p-1.5 rounded-full border border-slate-200 shadow-sm">
+                  <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full hover:bg-slate-100 text-slate-700" onClick={handlePrevMonth}>
                     <ChevronLeft className="h-4 w-4" />
                   </Button>
                   <span className={cn("px-2.5 font-outfit font-bold text-xs", theme.accent)}>
                     {currentYear}
                   </span>
-                  <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full hover:bg-white/10" onClick={handleNextMonth}>
+                  <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full hover:bg-slate-100 text-slate-700" onClick={handleNextMonth}>
                     <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
@@ -387,10 +387,10 @@ export default function CalendarView() {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {Object.entries(categoryCounts).map(([key, count]) => (
-                <div key={key} className="rounded-2xl border border-white/10 bg-slate-950/45 px-4 py-3.5 group hover:bg-white/5 transition-colors">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-1.5">{key}</p>
+                <div key={key} className="rounded-2xl border border-slate-200/80 bg-white/85 px-4 py-3.5 group hover:bg-white transition-colors shadow-sm">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 mb-1.5">{key}</p>
                   <div className="flex items-end justify-between">
-                    <span className="text-2xl font-outfit font-black text-white">{count}</span>
+                    <span className="text-2xl font-outfit font-black text-slate-900">{count}</span>
                     <div className={cn("h-2 w-2 rounded-full", theme.particles)} />
                   </div>
                 </div>
@@ -402,7 +402,7 @@ export default function CalendarView() {
 
       {/* Main Grid Section */}
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
-        <Card className="glass-card overflow-hidden rounded-3xl border-white/10">
+        <Card className="bg-white overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
           <CardContent className="p-4 md:p-6">
             <div className="mb-4 grid grid-cols-7 gap-2 text-center">
               {["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((day) => (
@@ -421,7 +421,7 @@ export default function CalendarView() {
                   className="col-span-7 grid grid-cols-7 gap-2 md:gap-2.5"
                 >
                   {emptyDays.map((_, index) => (
-                    <div key={`empty-${index}`} className="min-h-[68px] md:min-h-[82px] rounded-2xl bg-slate-900/25 border border-white/[0.03]" />
+                    <div key={`empty-${index}`} className="min-h-[68px] md:min-h-[82px] rounded-2xl bg-slate-50/70 border border-slate-100" />
                   ))}
 
                   {days.map((day) => {
@@ -441,9 +441,9 @@ export default function CalendarView() {
                         whileTap={{ scale: 0.98 }}
                         onClick={() => { setSelectedDate(dayDate); setIsDialogOpen(true); }}
                         className={cn(
-                          "group relative min-h-[68px] md:min-h-[82px] rounded-2xl border p-2 text-left transition-all overflow-hidden",
-                          isWeekend ? "bg-slate-900/75" : "bg-slate-900/55",
-                          isPrimaryHoliday ? "border-rose-400/50 bg-rose-950/25" : "border-white/10",
+                          "group relative min-h-[68px] md:min-h-[82px] rounded-2xl border p-2 text-left transition-all overflow-hidden shadow-xs",
+                          isWeekend ? "bg-slate-50/90" : "bg-white",
+                          isPrimaryHoliday ? "border-rose-300 bg-rose-50/60" : "border-slate-200/90",
                           isToday && theme.todayRing,
                           theme.dayHover
                         )}
@@ -454,10 +454,10 @@ export default function CalendarView() {
                             isToday
                               ? theme.accent
                               : isPrimaryHoliday
-                              ? "text-rose-300"
+                              ? "text-rose-600"
                               : isWeekend
-                              ? "text-slate-300"
-                              : "text-slate-100"
+                              ? "text-slate-600"
+                              : "text-slate-900"
                           )}>
                             {day}
                           </span>
@@ -467,12 +467,11 @@ export default function CalendarView() {
                               <motion.div
                                 initial={{ scale: 0 }}
                                 animate={{ scale: 1 }}
-                                className={cn("h-1.5 w-1.5 rounded-full shadow-lg", theme.particles)}
-                                style={{ boxShadow: `0 0 8px ${theme.accentColor}` }}
+                                className={cn("h-1.5 w-1.5 rounded-full", theme.particles)}
                               />
                             )}
                             {daySpend > 0 && (
-                              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
                                 ₹{daySpend > 999 ? `${(daySpend / 1000).toFixed(1)}k` : daySpend}
                               </span>
                             )}
@@ -496,16 +495,16 @@ export default function CalendarView() {
 
         {/* Sidebar */}
         <div className="space-y-6">
-          <Card className={cn("glass-card border rounded-3xl p-6", theme.card)}>
+          <Card className={cn("border rounded-3xl p-6", theme.card)}>
             <div className="space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className={cn("p-2 rounded-xl bg-white/10", theme.accent)}>
+                  <div className={cn("p-2 rounded-xl bg-white border border-slate-200 shadow-xs", theme.accent)}>
                     <Zap className="h-5 w-5" />
                   </div>
-                  <h3 className="text-2xl font-outfit font-bold">Month Events</h3>
+                  <h3 className="text-xl font-outfit font-bold text-slate-900">Month Events</h3>
                 </div>
-                <span className="text-xs font-bold text-white/40">{filteredSidebarEvents.length}</span>
+                <span className="text-xs font-bold text-slate-500">{filteredSidebarEvents.length}</span>
               </div>
 
               <div className="flex flex-wrap gap-1.5">
@@ -516,8 +515,8 @@ export default function CalendarView() {
                     className={cn(
                       "px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border transition-colors",
                       eventFilter === cat
-                        ? "bg-white/15 border-white/30 text-white"
-                        : "bg-black/20 border-white/5 text-white/40 hover:text-white/80"
+                        ? "bg-slate-900 border-slate-900 text-white"
+                        : "bg-white border-slate-200 text-slate-600 hover:text-slate-900"
                     )}
                   >
                     {cat}
@@ -525,20 +524,20 @@ export default function CalendarView() {
                 ))}
               </div>
               
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {filteredSidebarEvents.length === 0 && (
-                  <p className="text-white/30 text-sm">No events matching this filter.</p>
+                  <p className="text-slate-500 text-sm">No events matching this filter.</p>
                 )}
                 {filteredSidebarEvents.slice(0, 4).map((event) => (
-                  <div key={`${event.date}-${event.name}`} className="p-5 rounded-3xl bg-black/20 border border-white/5 hover:bg-white/5 transition-colors">
-                    <div className="flex items-start gap-4">
-                      <div className={cn("p-3 rounded-2xl bg-white/5", theme.accent)}>
-                        <EventIcon icon={event.icon} className="h-5 w-5" />
+                  <div key={`${event.date}-${event.name}`} className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 transition-colors">
+                    <div className="flex items-start gap-3.5">
+                      <div className={cn("p-2.5 rounded-xl bg-slate-50 border border-slate-200", theme.accent)}>
+                        <EventIcon icon={event.icon} className="h-4 w-4" />
                       </div>
                       <div>
-                        <p className="font-outfit font-bold text-lg">{event.name}</p>
-                        <p className="text-sm text-white/40 mb-2">{format(new Date(event.date), "dd MMMM")}</p>
-                        <Badge className={cn("text-[9px] font-black uppercase tracking-widest bg-transparent border", categoryBadgeStyles[event.category])}>
+                        <p className="font-outfit font-bold text-sm text-slate-900">{event.name}</p>
+                        <p className="text-xs text-slate-500 mb-2">{format(new Date(event.date), "dd MMMM")}</p>
+                        <Badge className={cn("text-[9px] font-bold uppercase tracking-widest border", categoryBadgeStyles[event.category])}>
                           {event.category}
                         </Badge>
                       </div>
@@ -549,24 +548,24 @@ export default function CalendarView() {
             </div>
           </Card>
 
-          <Card className={cn("glass-card border rounded-3xl p-6 overflow-hidden relative", theme.card)}>
+          <Card className={cn("border rounded-3xl p-6 overflow-hidden relative", theme.card)}>
             <div className="absolute top-0 right-0 p-4 opacity-10">
               <Target className="h-24 w-24" />
             </div>
-            <h3 className="text-xl font-outfit font-bold mb-4">Daily Diary</h3>
-            <p className="text-white/60 text-sm leading-relaxed mb-6">
-              Click any date to write your diary, plan your day, and log expenses. All data saved locally.
+            <h3 className="text-lg font-outfit font-bold text-slate-900 mb-2">Daily Diary</h3>
+            <p className="text-slate-600 text-sm leading-relaxed mb-4">
+              Click any date to plan your whole day, log budgets, and write your diary.
             </p>
-            <div className={cn("h-1 lg:w-3/4 rounded-full opacity-40", theme.particles)} />
+            <div className={cn("h-1 w-3/4 rounded-full opacity-60", theme.particles)} />
           </Card>
         </div>
       </div>
 
       {/* Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl bg-[#0a1020]/95 backdrop-blur-2xl border border-white/15 text-slate-100 rounded-3xl p-6 md:p-8 shadow-[0_24px_80px_-12px_rgba(6,182,212,0.28)]">
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl bg-white border border-slate-200 text-slate-900 rounded-3xl p-6 md:p-8 shadow-2xl">
           <DialogHeader className="mb-4 pr-8">
-            <DialogTitle className="text-2xl md:text-3xl font-outfit font-black tracking-tight text-white">
+            <DialogTitle className="text-2xl md:text-3xl font-outfit font-black tracking-tight text-slate-900">
               {selectedDate?.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
             </DialogTitle>
             <DialogDescription className={cn("text-sm font-medium", theme.accent)}>
@@ -574,21 +573,21 @@ export default function CalendarView() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             {selectedDateEvents.map((event) => (
-              <div key={event.name} className="p-6 rounded-[32px] bg-black/20 border border-white/10">
-                <div className="flex items-start gap-4 text-white">
-                  <div className={cn("p-3 rounded-2xl bg-white/5", theme.accent)}>
-                    <EventIcon icon={event.icon} className="h-5 w-5" />
+              <div key={event.name} className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div className="flex items-start gap-3.5 text-slate-900">
+                  <div className={cn("p-2.5 rounded-xl bg-white border border-slate-200", theme.accent)}>
+                    <EventIcon icon={event.icon} className="h-4 w-4" />
                   </div>
                   <div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <h4 className="text-xl font-bold">{event.name}</h4>
+                    <div className="flex items-center gap-2.5 mb-1">
+                      <h4 className="text-base font-bold">{event.name}</h4>
                       <Badge className={cn("uppercase text-[10px]", categoryBadgeStyles[event.category])}>
                         {event.category}
                       </Badge>
                     </div>
-                    <p className="text-white/60 leading-relaxed">{event.description}</p>
+                    <p className="text-sm text-slate-600 leading-relaxed">{event.description}</p>
                   </div>
                 </div>
               </div>
