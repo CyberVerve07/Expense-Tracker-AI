@@ -77,42 +77,42 @@ export default function Dashboard() {
             <section className="space-y-8">
                 <SectionHeading
                     title="2027 AI Analysis Suite"
-                    icon={<Sparkles className="h-6 w-6 text-cyan-400" />}
+                    icon={<Sparkles className="h-6 w-6 text-blue-600" />}
                 />
 
                 <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                    <TabsList className="grid w-full max-w-3xl mx-auto grid-cols-5 h-13 glass-card p-1 rounded-full overflow-hidden mb-8">
+                    <TabsList className="grid w-full max-w-3xl mx-auto grid-cols-5 h-14 bg-slate-100 border border-slate-200 p-1.5 rounded-full overflow-hidden mb-8">
                         <TabsTrigger 
                             value="forecast" 
-                            className="rounded-full h-full data-[state=active]:bg-emerald-500 data-[state=active]:text-black data-[state=active]:shadow-lg transition-all duration-300 gap-2 font-medium"
+                            className="rounded-full h-full text-slate-600 data-[state=active]:bg-white data-[state=active]:text-emerald-700 data-[state=active]:shadow-sm transition-all duration-200 gap-2 font-semibold"
                         >
                             <Compass className="h-4 w-4" />
                             <span className="hidden sm:inline">2027 Forecast</span>
                         </TabsTrigger>
                         <TabsTrigger 
                             value="diary" 
-                            className="rounded-full h-full data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-lg transition-all duration-300 gap-2 font-medium"
+                            className="rounded-full h-full text-slate-600 data-[state=active]:bg-white data-[state=active]:text-blue-700 data-[state=active]:shadow-sm transition-all duration-200 gap-2 font-semibold"
                         >
                             <BarChart3 className="h-4 w-4" />
                             <span className="hidden sm:inline">Diary</span>
                         </TabsTrigger>
                         <TabsTrigger 
                             value="expense" 
-                            className="rounded-full h-full data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-lg transition-all duration-300 gap-2 font-medium"
+                            className="rounded-full h-full text-slate-600 data-[state=active]:bg-white data-[state=active]:text-violet-700 data-[state=active]:shadow-sm transition-all duration-200 gap-2 font-semibold"
                         >
                             <PieChart className="h-4 w-4" />
                             <span className="hidden sm:inline">Expense</span>
                         </TabsTrigger>
                         <TabsTrigger 
                             value="wellness" 
-                            className="rounded-full h-full data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-lg transition-all duration-300 gap-2 font-medium"
+                            className="rounded-full h-full text-slate-600 data-[state=active]:bg-white data-[state=active]:text-rose-700 data-[state=active]:shadow-sm transition-all duration-200 gap-2 font-semibold"
                         >
                             <Activity className="h-4 w-4" />
                             <span className="hidden sm:inline">Wellness</span>
                         </TabsTrigger>
                         <TabsTrigger 
                             value="quantum" 
-                            className="rounded-full h-full data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-lg transition-all duration-300 gap-2 font-medium bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:to-purple-500"
+                            className="rounded-full h-full text-slate-600 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=active]:shadow-sm transition-all duration-200 gap-2 font-semibold"
                         >
                             <Sparkles className="h-4 w-4" />
                             <span className="hidden sm:inline">Quantum Lab</span>
