@@ -97,24 +97,24 @@ function LoginContent() {
               <ShieldCheck className="h-8 w-8" />
             </NeonIconBox>
             <div>
-              <h1 className="text-3xl font-outfit font-black tracking-tight">
+              <h1 className="text-3xl font-outfit font-black tracking-tight text-slate-900">
                 QUANTUM <span className="text-gradient-cyan">AUTH</span>
               </h1>
-              <p className="text-slate-400 text-xs uppercase tracking-[0.2em] mt-1">
+              <p className="text-slate-500 text-xs uppercase tracking-[0.2em] mt-1">
                 Spring Boot JWT · OAuth2 Protocol
               </p>
             </div>
           </div>
 
           {/* Mode Switcher */}
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-slate-950/60 border border-white/10">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-slate-100 border border-slate-200">
             <button
               type="button"
               onClick={() => setMode("login")}
               className={`py-2 rounded-xl text-xs font-bold transition-all ${
                 mode === "login"
-                  ? "bg-cyan-500 text-slate-950 shadow"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-500 hover:text-slate-900"
               }`}
             >
               Sign In
@@ -124,8 +124,8 @@ function LoginContent() {
               onClick={() => setMode("register")}
               className={`py-2 rounded-xl text-xs font-bold transition-all ${
                 mode === "register"
-                  ? "bg-cyan-500 text-slate-950 shadow"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-500 hover:text-slate-900"
               }`}
             >
               Create Account
@@ -142,7 +142,7 @@ function LoginContent() {
                   placeholder="Full Name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="pl-10 h-11 bg-slate-900/75 border-white/15 rounded-xl text-slate-100 placeholder:text-slate-500"
+                  className="pl-10 h-11 bg-slate-50 border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400"
                   required
                 />
               </div>
@@ -155,7 +155,7 @@ function LoginContent() {
                 placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="pl-10 h-11 bg-slate-900/75 border-white/15 rounded-xl text-slate-100 placeholder:text-slate-500"
+                className="pl-10 h-11 bg-slate-50 border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400"
                 required
               />
             </div>
@@ -168,7 +168,7 @@ function LoginContent() {
                 minLength={6}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="pl-10 h-11 bg-slate-900/75 border-white/15 rounded-xl text-slate-100 placeholder:text-slate-500"
+                className="pl-10 h-11 bg-slate-50 border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400"
                 required
               />
             </div>
@@ -176,7 +176,7 @@ function LoginContent() {
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full h-11 rounded-xl font-bold bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 hover:opacity-90 gap-2"
+              className="w-full h-11 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20 gap-2"
             >
               {isLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -191,11 +191,11 @@ function LoginContent() {
 
           {/* Divider */}
           <div className="relative flex items-center justify-center">
-            <div className="border-t border-white/10 w-full" />
-            <span className="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 bg-[#0b1120] shrink-0">
+            <div className="border-t border-slate-200 w-full" />
+            <span className="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 bg-white shrink-0">
               Or continue with OAuth2
             </span>
-            <div className="border-t border-white/10 w-full" />
+            <div className="border-t border-slate-200 w-full" />
           </div>
 
           {/* OAuth2 Buttons */}
