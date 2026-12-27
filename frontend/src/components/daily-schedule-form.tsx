@@ -107,41 +107,41 @@ export default function DailyScheduleForm({ date, onClose }: DailyScheduleFormPr
     <div className="space-y-6">
       {/* Whole-Day Time Blocks */}
       <div className="space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-widest text-cyan-300">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-blue-600">
           Whole-Day Time Blocks
         </h3>
         <div className="grid sm:grid-cols-3 gap-3">
-          <div className="space-y-1.5 p-3 rounded-2xl bg-slate-900/75 border border-white/10">
-            <label className="flex items-center gap-1.5 text-amber-300 text-xs font-semibold">
+          <div className="space-y-1.5 p-3 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+            <label className="flex items-center gap-1.5 text-amber-700 text-xs font-semibold">
               <Sunrise className="h-3.5 w-3.5" /> Morning
             </label>
             <Input
               value={morningPlan}
               onChange={(e) => setMorningPlan(e.target.value)}
               placeholder="Workout, deep work..."
-              className="bg-slate-950/60 border-white/10 h-9 rounded-xl text-xs text-slate-100 placeholder:text-slate-500"
+              className="bg-white border-amber-200 h-9 rounded-xl text-xs text-slate-900 placeholder:text-slate-400"
             />
           </div>
-          <div className="space-y-1.5 p-3 rounded-2xl bg-slate-900/75 border border-white/10">
-            <label className="flex items-center gap-1.5 text-cyan-300 text-xs font-semibold">
+          <div className="space-y-1.5 p-3 rounded-2xl bg-sky-50/70 border border-sky-200/80">
+            <label className="flex items-center gap-1.5 text-sky-700 text-xs font-semibold">
               <Sun className="h-3.5 w-3.5" /> Afternoon
             </label>
             <Input
               value={afternoonPlan}
               onChange={(e) => setAfternoonPlan(e.target.value)}
               placeholder="Meetings, study..."
-              className="bg-slate-950/60 border-white/10 h-9 rounded-xl text-xs text-slate-100 placeholder:text-slate-500"
+              className="bg-white border-sky-200 h-9 rounded-xl text-xs text-slate-900 placeholder:text-slate-400"
             />
           </div>
-          <div className="space-y-1.5 p-3 rounded-2xl bg-slate-900/75 border border-white/10">
-            <label className="flex items-center gap-1.5 text-indigo-300 text-xs font-semibold">
+          <div className="space-y-1.5 p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200/80">
+            <label className="flex items-center gap-1.5 text-indigo-700 text-xs font-semibold">
               <Moon className="h-3.5 w-3.5" /> Evening
             </label>
             <Input
               value={eveningPlan}
               onChange={(e) => setEveningPlan(e.target.value)}
               placeholder="Review, unwind..."
-              className="bg-slate-950/60 border-white/10 h-9 rounded-xl text-xs text-slate-100 placeholder:text-slate-500"
+              className="bg-white border-indigo-200 h-9 rounded-xl text-xs text-slate-900 placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -150,66 +150,66 @@ export default function DailyScheduleForm({ date, onClose }: DailyScheduleFormPr
       {/* Tasks Section */}
       <div className="space-y-2.5">
         <div className="flex items-center gap-2.5">
-          <span className="p-1.5 rounded-lg bg-cyan-500/15 text-cyan-300">
+          <span className="p-1.5 rounded-lg bg-blue-50 text-blue-600 border border-blue-200">
             <ListTodo className="h-4 w-4" />
           </span>
-          <h3 className="text-sm font-bold text-slate-100">Today&apos;s Tasks</h3>
+          <h3 className="text-sm font-bold text-slate-900">Today&apos;s Tasks</h3>
         </div>
         <Textarea
           value={tasks}
           onChange={(e) => setTasks(e.target.value)}
           placeholder="List the key tasks you want to complete today..."
-          className="bg-slate-900/75 border-white/15 rounded-2xl min-h-[80px] p-3.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/50"
+          className="bg-slate-50 border-slate-200 rounded-2xl min-h-[80px] p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-400"
         />
       </div>
 
       {/* Budget + Priority + Hours */}
       <div className="grid sm:grid-cols-2 gap-3.5">
         <div className="space-y-1.5">
-          <label className="flex items-center gap-1.5 text-slate-400 text-xs uppercase tracking-wider font-bold">
-            <DollarSign className="h-3.5 w-3.5 text-emerald-400" /> Day Budget (₹)
+          <label className="flex items-center gap-1.5 text-slate-600 text-xs uppercase tracking-wider font-bold">
+            <DollarSign className="h-3.5 w-3.5 text-emerald-600" /> Day Budget (₹)
           </label>
           <Input
             type="number"
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
             placeholder="0"
-            className="bg-slate-900/75 border-white/15 h-10 rounded-xl text-slate-100 placeholder:text-slate-500"
+            className="bg-slate-50 border-slate-200 h-10 rounded-xl text-slate-900 placeholder:text-slate-400"
           />
         </div>
         <div className="space-y-1.5">
-          <label className="flex items-center gap-1.5 text-slate-400 text-xs uppercase tracking-wider font-bold">
-            <Sparkles className="h-3.5 w-3.5 text-amber-400" /> Top Priority
+          <label className="flex items-center gap-1.5 text-slate-600 text-xs uppercase tracking-wider font-bold">
+            <Sparkles className="h-3.5 w-3.5 text-amber-500" /> Top Priority
           </label>
           <Input
             value={importantWork}
             onChange={(e) => setImportantWork(e.target.value)}
             placeholder="Most important outcome..."
-            className="bg-slate-900/75 border-white/15 h-10 rounded-xl text-slate-100 placeholder:text-slate-500"
+            className="bg-slate-50 border-slate-200 h-10 rounded-xl text-slate-900 placeholder:text-slate-400"
           />
         </div>
         <div className="space-y-1.5">
-          <label className="flex items-center gap-1.5 text-slate-400 text-xs uppercase tracking-wider font-bold">
-            <GraduationCap className="h-3.5 w-3.5 text-sky-400" /> Study Hours
+          <label className="flex items-center gap-1.5 text-slate-600 text-xs uppercase tracking-wider font-bold">
+            <GraduationCap className="h-3.5 w-3.5 text-sky-600" /> Study Hours
           </label>
           <Input
             type="number"
             value={studyHours}
             onChange={(e) => setStudyHours(e.target.value)}
             placeholder="0"
-            className="bg-slate-900/75 border-white/15 h-10 rounded-xl text-slate-100 placeholder:text-slate-500"
+            className="bg-slate-50 border-slate-200 h-10 rounded-xl text-slate-900 placeholder:text-slate-400"
           />
         </div>
         <div className="space-y-1.5">
-          <label className="flex items-center gap-1.5 text-slate-400 text-xs uppercase tracking-wider font-bold">
-            <Briefcase className="h-3.5 w-3.5 text-purple-400" /> Work Hours
+          <label className="flex items-center gap-1.5 text-slate-600 text-xs uppercase tracking-wider font-bold">
+            <Briefcase className="h-3.5 w-3.5 text-violet-600" /> Work Hours
           </label>
           <Input
             type="number"
             value={workingHours}
             onChange={(e) => setWorkingHours(e.target.value)}
             placeholder="0"
-            className="bg-slate-900/75 border-white/15 h-10 rounded-xl text-slate-100 placeholder:text-slate-500"
+            className="bg-slate-50 border-slate-200 h-10 rounded-xl text-slate-900 placeholder:text-slate-400"
           />
         </div>
       </div>
@@ -218,34 +218,34 @@ export default function DailyScheduleForm({ date, onClose }: DailyScheduleFormPr
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="p-1.5 rounded-lg bg-purple-500/15 text-purple-300">
+            <span className="p-1.5 rounded-lg bg-violet-50 text-violet-600 border border-violet-200">
               <BookOpen className="h-4 w-4" />
             </span>
-            <h3 className="text-sm font-bold text-slate-100">Daily Diary &amp; Reflection</h3>
+            <h3 className="text-sm font-bold text-slate-900">Daily Diary &amp; Reflection</h3>
           </div>
           {diaryNote.length > 0 && (
-            <span className="text-purple-300/70 text-xs">{diaryNote.length} chars</span>
+            <span className="text-violet-600 text-xs font-medium">{diaryNote.length} chars</span>
           )}
         </div>
         <Textarea
           value={diaryNote}
           onChange={(e) => setDiaryNote(e.target.value)}
           placeholder="How is your day going? Capture thoughts, wins, or expenses..."
-          className="bg-slate-900/75 border-purple-400/20 rounded-2xl min-h-[100px] p-3.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-purple-400/50 leading-relaxed"
+          className="bg-violet-50/40 border-violet-200 rounded-2xl min-h-[100px] p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-violet-400 leading-relaxed"
         />
       </div>
 
       {/* Action Buttons */}
       <DialogFooter className="gap-2.5 flex-col sm:flex-row pt-2">
         <DialogClose asChild>
-          <Button type="button" variant="ghost" className="rounded-full h-10 px-5 text-slate-400 hover:text-white">
+          <Button type="button" variant="ghost" className="rounded-full h-10 px-5 text-slate-500 hover:text-slate-900">
             Cancel
           </Button>
         </DialogClose>
         <Button
           type="button"
           onClick={handleSave}
-          className="rounded-full h-10 px-7 font-bold bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 hover:opacity-90 transition-opacity shadow-lg flex items-center gap-2"
+          className="rounded-full h-10 px-7 font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20 flex items-center gap-2"
         >
           {saved ? (
             <>
