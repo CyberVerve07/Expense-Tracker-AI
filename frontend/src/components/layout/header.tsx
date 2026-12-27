@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { Sparkles, LayoutDashboard, Calendar, Wind, Star, LogIn, LogOut, Cloud, Command } from 'lucide-react';
+import { Sparkles, LayoutDashboard, Calendar, Wind, Star, LogIn, LogOut, Cloud, Command, Newspaper } from 'lucide-react';
 import { useQuantumStore } from '@/store/quantum-store';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
@@ -14,6 +14,7 @@ import CommandPalette from '@/components/quantum/command-palette';
 
 const navigation = [
   { name: 'Calendar', href: '/', icon: Calendar },
+  { name: 'Newspaper', href: '/newspaper', icon: Newspaper },
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
 ];
 
