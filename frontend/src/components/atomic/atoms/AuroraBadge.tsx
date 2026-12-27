@@ -6,11 +6,11 @@ import type { ReactNode } from "react";
 export type AuroraTone = "cyan" | "emerald" | "indigo" | "rose" | "amber";
 
 const toneStyles: Record<AuroraTone, string> = {
-  cyan: "border-cyan-400/30 bg-cyan-500/10 text-cyan-300",
-  emerald: "border-emerald-400/30 bg-emerald-500/10 text-emerald-300",
-  indigo: "border-indigo-400/30 bg-indigo-500/10 text-indigo-300",
-  rose: "border-rose-400/30 bg-rose-500/10 text-rose-300",
-  amber: "border-amber-400/30 bg-amber-500/10 text-amber-300",
+  cyan: "border-blue-200 bg-blue-50 text-blue-700",
+  emerald: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  indigo: "border-indigo-200 bg-indigo-50 text-indigo-700",
+  rose: "border-rose-200 bg-rose-50 text-rose-700",
+  amber: "border-amber-200 bg-amber-50 text-amber-700",
 };
 
 interface AuroraBadgeProps {
