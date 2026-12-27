@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { AuthUser } from '@/lib/auth/spring-auth';
 import { saveUserData } from '@/lib/firebase/db';
+import { INITIAL_NEWSPAPER_ARTICLES, NewsArticle } from '@/lib/newspaper-data';
 
 export interface Expense {
   id: string;
@@ -35,6 +36,8 @@ interface QuantumState {
   user: AuthUser | null;
   token: string | null;
   isSyncing: boolean;
+  articles: NewsArticle[];
+  bookmarkedArticleIds: string[];
   
   addExpense: (expense: Omit<Expense, 'id'>) => void;
   deleteExpense: (id: string) => void;
@@ -46,6 +49,9 @@ interface QuantumState {
   logout: () => void;
   syncToCloud: () => Promise<void>;
   setCloudData: (data: { expenses: Expense[], goals: Goal[], userProfile?: UserProfile }) => void;
+  addArticle: (article: Omit<NewsArticle, 'id'>) => void;
+  deleteArticle: (id: string) => void;
+  toggleBookmarkArticle: (id: string) => void;
 }
 
 const getTier = (level: number) => {
@@ -65,6 +71,8 @@ export const useQuantumStore = create<QuantumState>()(
       user: null,
       token: null,
       isSyncing: false,
+      articles: INITIAL_NEWSPAPER_ARTICLES,
+      bookmarkedArticleIds: [],
 
       setAuth: (user, token) => set({ user, token }),
 
@@ -156,6 +164,33 @@ export const useQuantumStore = create<QuantumState>()(
       },
 
       toggleZenMode: () => set((state) => ({ zenMode: !state.zenMode })),
+
+      addArticle: (article) =>
+        set((state) => {
+          const newArticle: NewsArticle = { ...article, id: `devnews-${Date.now()}` };
+          const newXp = state.userProfile.xp + 15;
+          const newLevel = Math.floor(newXp / 100) + 1;
+          return {
+            articles: [newArticle, ...state.articles],
+            userProfile: { xp: newXp, level: newLevel, tier: getTier(newLevel) },
+          };
+        }),
+
+      deleteArticle: (id) =>
+        set((state) => ({
+          articles: state.articles.filter((a) => a.id !== id),
+          bookmarkedArticleIds: state.bookmarkedArticleIds.filter((b) => b !== id),
+        })),
+
+      toggleBookmarkArticle: (id) =>
+        set((state) => {
+          const exists = state.bookmarkedArticleIds.includes(id);
+          return {
+            bookmarkedArticleIds: exists
+              ? state.bookmarkedArticleIds.filter((b) => b !== id)
+              : [...state.bookmarkedArticleIds, id],
+          };
+        }),
     }),
     {
       name: 'quantum-storage',
@@ -166,6 +201,8 @@ export const useQuantumStore = create<QuantumState>()(
         zenMode: state.zenMode,
         user: state.user,
         token: state.token,
+        articles: state.articles,
+        bookmarkedArticleIds: state.bookmarkedArticleIds,
       }),
     }
   )
