@@ -5,11 +5,11 @@ import type { ReactNode } from "react";
 import type { AuroraTone } from "./AuroraBadge";
 
 const iconToneStyles: Record<AuroraTone, string> = {
-  cyan: "bg-cyan-500/15 border-cyan-400/30 text-cyan-300",
-  emerald: "bg-emerald-500/15 border-emerald-400/30 text-emerald-300",
-  indigo: "bg-indigo-500/15 border-indigo-400/30 text-indigo-300",
-  rose: "bg-rose-500/15 border-rose-400/30 text-rose-300",
-  amber: "bg-amber-500/15 border-amber-400/30 text-amber-300",
+  cyan: "bg-blue-100/80 border-blue-200 text-blue-600",
+  emerald: "bg-emerald-100/80 border-emerald-200 text-emerald-600",
+  indigo: "bg-violet-100/80 border-violet-200 text-violet-600",
+  rose: "bg-rose-100/80 border-rose-200 text-rose-600",
+  amber: "bg-amber-100/80 border-amber-200 text-amber-600",
 };
 
 const sizeStyles = {
