@@ -26,21 +26,21 @@ export function TelemetryCard({
   return (
     <div
       className={cn(
-        "p-4 rounded-2xl bg-slate-900/55 border border-white/10 backdrop-blur-xl",
+        "p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm",
         className
       )}
     >
-      <div className="flex items-center gap-2 text-slate-400 text-[10px] font-black uppercase tracking-widest">
+      <div className="flex items-center gap-2 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
         {icon}
         <span>{label}</span>
       </div>
-      <p className={cn("text-xl sm:text-2xl font-outfit font-black text-white mt-1", valueClassName)}>
+      <p className={cn("text-xl sm:text-2xl font-outfit font-black text-slate-900 mt-1", valueClassName)}>
         {value}
       </p>
       {typeof progressValue === "number" && (
-        <Progress value={progressValue} className="h-2 mt-2.5 bg-white/10" />
+        <Progress value={progressValue} className="h-2 mt-2.5 bg-slate-100" />
       )}
-      {subtext && <p className="text-[11px] text-slate-400 mt-1.5">{subtext}</p>}
+      {subtext && <p className="text-[11px] text-slate-500 mt-1.5">{subtext}</p>}
     </div>
   );
 }
