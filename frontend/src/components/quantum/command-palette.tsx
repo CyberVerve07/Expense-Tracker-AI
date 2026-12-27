@@ -16,6 +16,7 @@ import {
   ArrowRight,
   Command,
   LogIn,
+  Newspaper,
 } from "lucide-react";
 import { useQuantumStore } from "@/store/quantum-store";
 import calendarData from "@/lib/calendar-data.json";
@@ -201,6 +202,16 @@ export default function CommandPalette({ open, onOpenChange }: CommandPalettePro
                     <span className="flex items-center gap-2.5 text-sm font-medium text-slate-800">
                       <LayoutDashboard className="h-4 w-4 text-amber-600" /> Command Dashboard
                     </span>
+                  </button>
+
+                  <button
+                    onClick={() => runAction(() => router.push("/newspaper"))}
+                    className="sm:col-span-2 flex items-center justify-between p-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100/70 border border-indigo-200 text-left transition-colors"
+                  >
+                    <span className="flex items-center gap-2.5 text-sm font-semibold text-indigo-700">
+                      <Newspaper className="h-4 w-4" /> 2027 Developer Newspaper
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 text-indigo-600" />
                   </button>
                 </div>
               </div>
