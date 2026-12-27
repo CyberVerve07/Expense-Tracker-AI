@@ -34,7 +34,7 @@ export function TelemetryCard({
         {icon}
         <span>{label}</span>
       </div>
-      <p className={cn("text-xl sm:text-2xl font-outfit font-black text-slate-900 mt-1", valueClassName)}>
+      <p className={cn("text-xl sm:text-2xl font-outfit font-bold tracking-tight tabular-nums text-slate-900 mt-1", valueClassName)}>
         {value}
       </p>
       {typeof progressValue === "number" && (
