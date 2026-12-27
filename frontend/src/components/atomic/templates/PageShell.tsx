@@ -17,8 +17,7 @@ export function PageShell({
   mainClassName,
 }: PageShellProps) {
   return (
-    <div className="flex min-h-screen flex-col mesh-gradient overflow-x-hidden relative z-10">
-      {withZenParticles && <ZenBackground />}
+    <div className="flex min-h-screen flex-col bg-white mesh-gradient text-slate-900 overflow-x-hidden relative z-10">
       <Header />
       <main className={cn("flex-1 flex flex-col pt-24 pb-12", mainClassName)}>
         {children}
