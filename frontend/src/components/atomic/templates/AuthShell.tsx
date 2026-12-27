@@ -11,7 +11,7 @@ interface AuthShellProps {
 
 export function AuthShell({ children }: AuthShellProps) {
   return (
-    <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden bg-white mesh-gradient text-slate-900">
+    <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden mesh-gradient text-slate-900">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
