@@ -26,12 +26,12 @@ export function SectionHeading({
         className
       )}
     >
-      <h2 className="text-2xl md:text-3xl font-bold font-outfit flex items-center gap-2.5 text-white">
+      <h2 className="text-2xl md:text-3xl font-bold font-outfit flex items-center gap-2.5 text-slate-900">
         {icon}
         <span>{title}</span>
       </h2>
-      {subtitle && <p className="text-sm text-slate-300 max-w-xl">{subtitle}</p>}
-      <div className="h-1 w-20 bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full" />
+      {subtitle && <p className="text-sm text-slate-600 max-w-xl">{subtitle}</p>}
+      <div className="h-1 w-20 bg-gradient-to-r from-blue-600 to-violet-600 rounded-full" />
     </div>
   );
 }
