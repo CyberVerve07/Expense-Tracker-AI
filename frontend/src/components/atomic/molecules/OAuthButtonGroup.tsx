@@ -14,7 +14,7 @@ export function OAuthButtonGroup({ onOAuthLogin }: OAuthButtonGroupProps) {
         type="button"
         variant="outline"
         onClick={() => onOAuthLogin("google")}
-        className="h-11 rounded-xl bg-slate-900/75 border-white/15 hover:bg-white/10 text-slate-100 gap-2 font-semibold"
+        className="h-11 rounded-xl bg-white border-slate-200 hover:bg-slate-50 text-slate-800 gap-2 font-semibold shadow-sm"
       >
         <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
           <path
@@ -29,7 +29,7 @@ export function OAuthButtonGroup({ onOAuthLogin }: OAuthButtonGroupProps) {
         type="button"
         variant="outline"
         onClick={() => onOAuthLogin("github")}
-        className="h-11 rounded-xl bg-slate-900/75 border-white/15 hover:bg-white/10 text-slate-100 gap-2 font-semibold"
+        className="h-11 rounded-xl bg-white border-slate-200 hover:bg-slate-50 text-slate-800 gap-2 font-semibold shadow-sm"
       >
         <Github className="w-4 h-4" />
         GitHub
