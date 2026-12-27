@@ -71,23 +71,23 @@ export default function QuickExpenseLedger() {
   );
 
   return (
-    <Card className="glass-card border-white/10 bg-transparent overflow-hidden">
+    <Card className="glass-card border-slate-200 overflow-hidden">
       <CardHeader className="pb-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <CardTitle className="flex items-center gap-2 font-outfit text-xl">
-              <span className="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400">
+            <CardTitle className="flex items-center gap-2 font-outfit text-xl text-slate-900">
+              <span className="p-1.5 rounded-lg bg-blue-50 text-blue-600 border border-blue-200">
                 <Receipt className="h-5 w-5" />
               </span>
               2027 Quick Ledger
             </CardTitle>
-            <CardDescription className="text-white/40">
+            <CardDescription className="text-slate-500">
               Instant expense capture synced to your Quantum XP &amp; Hologram
             </CardDescription>
           </div>
-          <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-cyan-500/10 border border-cyan-400/20">
-            <Wallet className="h-4 w-4 text-cyan-400" />
-            <span className="text-sm font-outfit font-bold text-cyan-300">
+          <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-blue-50 border border-blue-200">
+            <Wallet className="h-4 w-4 text-blue-600" />
+            <span className="text-sm font-outfit font-bold text-blue-700">
               ₹{totalAmount.toLocaleString()}
             </span>
           </div>
@@ -96,12 +96,12 @@ export default function QuickExpenseLedger() {
 
       <CardContent className="space-y-6">
         {/* Quick Add Form */}
-        <form onSubmit={handleAdd} className="grid grid-cols-1 sm:grid-cols-12 gap-3 p-4 rounded-3xl bg-white/[0.03] border border-white/10">
+        <form onSubmit={handleAdd} className="grid grid-cols-1 sm:grid-cols-12 gap-3 p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
           <Input
             placeholder="Merchant or item..."
             value={merchant}
             onChange={(e) => setMerchant(e.target.value)}
-            className="sm:col-span-4 bg-black/40 border-white/10 rounded-xl"
+            className="sm:col-span-4 bg-slate-50 border-slate-200 rounded-xl text-slate-900"
             required
           />
           <Input
@@ -111,16 +111,16 @@ export default function QuickExpenseLedger() {
             placeholder="Amount (₹)"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="sm:col-span-3 bg-black/40 border-white/10 rounded-xl"
+            className="sm:col-span-3 bg-slate-50 border-slate-200 rounded-xl text-slate-900"
             required
           />
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="sm:col-span-3 h-10 px-3 rounded-xl bg-black/60 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+            className="sm:col-span-3 h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
           >
             {CATEGORIES.map((cat) => (
-              <option key={cat} value={cat} className="bg-zinc-950">
+              <option key={cat} value={cat}>
                 {cat}
               </option>
             ))}
@@ -129,10 +129,10 @@ export default function QuickExpenseLedger() {
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="sm:col-span-2 bg-black/40 border-white/10 rounded-xl text-xs"
+            className="sm:col-span-2 bg-slate-50 border-slate-200 rounded-xl text-xs text-slate-900"
           />
           <div className="sm:col-span-12 flex justify-end">
-            <Button type="submit" className="rounded-full px-6 gap-2 bg-cyan-500 hover:bg-cyan-400 text-black font-bold">
+            <Button type="submit" className="rounded-full px-6 gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-sm">
               <Plus className="h-4 w-4" /> Log Expense (+10 XP)
             </Button>
           </div>
@@ -141,18 +141,18 @@ export default function QuickExpenseLedger() {
         {/* Search & Recent Entries */}
         <div className="space-y-3">
           <div className="relative">
-            <Search className="h-4 w-4 text-white/30 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <Input
               placeholder="Filter ledger by merchant, category, or date..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-10 bg-black/30 border-white/10 rounded-2xl text-sm"
+              className="pl-10 bg-white border-slate-200 rounded-2xl text-sm text-slate-900"
             />
           </div>
 
           <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
             {filteredExpenses.length === 0 ? (
-              <div className="text-center py-8 text-white/30 text-sm">
+              <div className="text-center py-8 text-slate-400 text-sm">
                 No expenses logged yet. Add your first 2027 entry above!
               </div>
             ) : (
@@ -163,32 +163,32 @@ export default function QuickExpenseLedger() {
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, x: 20 }}
-                    className="flex items-center justify-between p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.06] transition-colors"
+                    className="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-slate-200/80 hover:border-blue-300 transition-colors shadow-xs"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="h-9 w-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-300 font-bold text-xs shrink-0">
+                      <div className="h-9 w-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700 font-bold text-xs shrink-0">
                         {exp.merchant.slice(0, 2).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <p className="font-medium text-sm text-white truncate">{exp.merchant}</p>
-                        <div className="flex items-center gap-2 text-xs text-white/40">
+                        <p className="font-semibold text-sm text-slate-900 truncate">{exp.merchant}</p>
+                        <div className="flex items-center gap-2 text-xs text-slate-500">
                           <span>{exp.date}</span>
                           <span>·</span>
-                          <Badge variant="outline" className="text-[10px] py-0 border-white/10 text-white/60">
+                          <Badge variant="outline" className="text-[10px] py-0 border-slate-200 text-slate-600 bg-slate-50">
                             {exp.category}
                           </Badge>
                         </div>
                       </div>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="font-outfit font-bold text-sm text-white">
+                      <span className="font-outfit font-bold text-sm text-slate-900">
                         {exp.currency}{exp.amount.toLocaleString()}
                       </span>
                       <Button
                         variant="ghost"
                         size="icon"
                         onClick={() => deleteExpense(exp.id)}
-                        className="h-8 w-8 rounded-full text-white/30 hover:text-rose-400 hover:bg-rose-500/10"
+                        className="h-8 w-8 rounded-full text-slate-400 hover:text-rose-600 hover:bg-rose-50"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
