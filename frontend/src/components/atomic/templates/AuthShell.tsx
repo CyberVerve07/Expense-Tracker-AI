@@ -11,15 +11,14 @@ interface AuthShellProps {
 
 export function AuthShell({ children }: AuthShellProps) {
   return (
-    <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden mesh-gradient text-slate-100">
-      <ZenBackground />
+    <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden bg-white mesh-gradient text-slate-900">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         className="w-full max-w-md relative z-10"
       >
-        <GlassSurface className="p-7 md:p-9 border-white/15 shadow-[0_24px_80px_-12px_rgba(6,182,212,0.25)] space-y-6">
+        <GlassSurface className="p-7 md:p-9 bg-white border-slate-200 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.12)] space-y-6">
           {children}
         </GlassSurface>
       </motion.div>
