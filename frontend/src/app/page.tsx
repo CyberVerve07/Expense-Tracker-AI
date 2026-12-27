@@ -40,7 +40,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.8 }}
-            className="max-w-3xl text-4xl sm:text-5xl md:text-6xl font-outfit font-black tracking-tight leading-[1.08]"
+            className="max-w-3xl text-4xl sm:text-5xl md:text-6xl font-outfit font-black tracking-tight leading-[1.08] text-slate-900"
           >
             Master your <span className="text-gradient-cyan">2027</span> time &amp; money.
           </motion.h1>
@@ -49,7 +49,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="max-w-xl text-base md:text-lg text-slate-300 leading-relaxed"
+            className="max-w-xl text-base md:text-lg text-slate-600 leading-relaxed"
           >
             The AI-driven planner that unifies your expenses, daily diary, 2027 forecasts, and wellness into a single interactive command center.
           </motion.p>
@@ -61,13 +61,13 @@ export default function Home() {
             className="flex flex-wrap items-center justify-center gap-4"
           >
             <Link href="/dashboard">
-              <Button size="lg" className="rounded-full px-8 h-13 text-base gap-2 neon-glow-cyan">
+              <Button size="lg" className="rounded-full px-8 h-12 text-base gap-2 bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/25">
                 Open Command Hub <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
             <a href="#calendar-2027">
-              <Button size="lg" variant="outline" className="rounded-full px-8 h-13 text-base gap-2 border-white/15 bg-white/5 hover:bg-white/10">
-                <CalendarDays className="h-4 w-4 text-cyan-400" /> Explore 2027 Calendar
+              <Button size="lg" variant="outline" className="rounded-full px-8 h-12 text-base gap-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-800 shadow-sm">
+                <CalendarDays className="h-4 w-4 text-blue-600" /> Explore 2027 Calendar
               </Button>
             </a>
           </motion.div>
@@ -79,9 +79,9 @@ export default function Home() {
             transition={{ delay: 0.75, duration: 0.5 }}
             className="grid grid-cols-3 gap-3 sm:gap-5 max-w-2xl w-full pt-2"
           >
-            <TelemetryCard label="Logged Spend" value={`₹${totalLogged.toLocaleString()}`} valueClassName="text-cyan-300" className="text-center" />
-            <TelemetryCard label="Quantum Rank" value={`LVL ${userProfile.level}`} valueClassName="text-indigo-300" className="text-center" />
-            <TelemetryCard label="Active Cycle" value="2027 OS" valueClassName="text-emerald-300" className="text-center" />
+            <TelemetryCard label="Logged Spend" value={`₹${totalLogged.toLocaleString()}`} valueClassName="text-blue-600" className="text-center" />
+            <TelemetryCard label="Quantum Rank" value={`LVL ${userProfile.level}`} valueClassName="text-violet-600" className="text-center" />
+            <TelemetryCard label="Active Cycle" value="2027 OS" valueClassName="text-emerald-600" className="text-center" />
           </motion.div>
         </div>
 
