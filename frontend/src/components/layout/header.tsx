@@ -39,16 +39,16 @@ export default function Header() {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-        className="pointer-events-auto flex items-center gap-2 px-4 py-2 rounded-full glass-card bg-background/60 backdrop-blur-md border-[var(--glass-border)] shadow-2xl neon-glow-cyan"
+        className="pointer-events-auto flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_8px_30px_rgba(15,23,42,0.08)]"
       >
-        <Link href="/" className="flex items-center gap-2 mr-4">
-          <div className="p-2 rounded-full bg-primary text-primary-foreground">
+        <Link href="/" className="flex items-center gap-2 mr-3">
+          <div className="p-2 rounded-full bg-blue-600 text-white shadow-sm">
             <Sparkles className="h-4 w-4" />
           </div>
-          <span className="font-outfit font-bold tracking-tight text-gradient-cyan hidden sm:inline-block">
+          <span className="font-outfit font-bold tracking-tight text-slate-900 hidden sm:inline-block">
             AI Tracker
           </span>
-          <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+          <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
             2027
           </span>
         </Link>
@@ -62,10 +62,10 @@ export default function Header() {
                   variant="ghost"
                   size="sm"
                   className={cn(
-                    "rounded-full px-4 transition-all duration-300 gap-2",
+                    "rounded-full px-4 transition-all duration-200 gap-2 font-medium",
                     isActive 
-                      ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg" 
-                      : "hover:bg-primary/10 text-muted-foreground"
+                      ? "bg-slate-900 text-white hover:bg-slate-800 shadow-sm" 
+                      : "hover:bg-slate-100 text-slate-600 hover:text-slate-900"
                   )}
                 >
                   <item.icon className="h-4 w-4" />
@@ -76,27 +76,27 @@ export default function Header() {
           })}
         </div>
 
-        <div className="flex items-center gap-2 ml-2 pl-4 border-l border-white/10">
-           <div className="hidden sm:flex flex-col items-end mr-2">
-             <span className="text-xs font-bold text-cyan-400">LVL {userProfile.level}</span>
-             <span className="text-[10px] text-muted-foreground">{userProfile.tier}</span>
+        <div className="flex items-center gap-2 ml-2 pl-4 border-l border-slate-200">
+           <div className="hidden sm:flex flex-col items-end mr-1">
+             <span className="text-xs font-bold text-blue-600">LVL {userProfile.level}</span>
+             <span className="text-[10px] text-slate-500">{userProfile.tier}</span>
            </div>
            
-           <div className="relative group cursor-help hidden sm:flex items-center justify-center p-2 rounded-full bg-cyan-500/10 text-cyan-400">
+           <div className="relative group cursor-help hidden sm:flex items-center justify-center p-2 rounded-full bg-blue-50 text-blue-600">
              <Star className="h-4 w-4" />
-             <div className="absolute -bottom-8 bg-black/80 backdrop-blur px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+             <div className="absolute -bottom-8 bg-slate-900 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                {userProfile.xp} XP
              </div>
            </div>
 
            {user && (
-             <div className={cn("hidden lg:flex items-center gap-2 p-1 pl-3 rounded-full bg-white/5 border border-white/10 ml-2", isSyncing && "animate-pulse")}>
-               <Cloud className={cn("h-3 w-3", isSyncing ? "text-cyan-400" : "text-white/40")} />
-               <span className="text-[10px] uppercase font-black tracking-tighter text-white/40">{isSyncing ? 'Syncing...' : 'Synced'}</span>
+             <div className={cn("hidden lg:flex items-center gap-2 p-1 pl-3 rounded-full bg-emerald-50 border border-emerald-200 ml-1", isSyncing && "animate-pulse")}>
+               <Cloud className={cn("h-3 w-3", isSyncing ? "text-blue-600" : "text-emerald-600")} />
+               <span className="text-[10px] uppercase font-bold tracking-tight text-emerald-700">{isSyncing ? 'Syncing...' : 'Synced'}</span>
              </div>
            )}
 
-           <div className="h-6 w-[1px] bg-white/10 mx-2 hidden sm:block" />
+           <div className="h-6 w-[1px] bg-slate-200 mx-1 hidden sm:block" />
 
            {user ? (
              <div className="flex items-center gap-3">
@@ -120,13 +120,12 @@ export default function Header() {
              </div>
            ) : (
              <Button
-               variant="ghost"
                size="sm"
                onClick={handleLogin}
-               className="rounded-full px-4 gap-2 hover:bg-cyan-400/10 text-cyan-400 border border-cyan-400/20"
+               className="rounded-full px-4 gap-1.5 bg-blue-600 hover:bg-blue-700 text-white shadow-sm"
              >
-               <LogIn className="h-4 w-4" />
-               <span className="hidden sm:inline">Quantum Sync</span>
+               <LogIn className="h-3.5 w-3.5" />
+               <span className="hidden sm:inline">Sign In</span>
              </Button>
            )}
 
@@ -134,7 +133,7 @@ export default function Header() {
              variant="ghost"
              size="sm"
              onClick={() => setCommandOpen(true)}
-             className="rounded-full px-3 gap-1.5 text-xs text-muted-foreground hover:text-cyan-300 hover:bg-cyan-500/10 border border-white/10"
+             className="rounded-full px-3 gap-1.5 text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200"
              title="Open Command Palette (Ctrl+K)"
            >
              <Command className="h-3.5 w-3.5" />
@@ -145,7 +144,7 @@ export default function Header() {
              variant="ghost"
              size="icon"
              onClick={toggleZenMode}
-             className={cn("rounded-full transition-all duration-500 ml-1", zenMode ? "bg-cyan-400/20 text-cyan-400" : "text-muted-foreground hover:bg-white/10")}
+             className={cn("rounded-full transition-all duration-300", zenMode ? "bg-blue-50 text-blue-600" : "text-slate-500 hover:bg-slate-100")}
            >
              <Wind className="h-4 w-4" />
            </Button>
