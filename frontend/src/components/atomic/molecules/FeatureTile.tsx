@@ -25,8 +25,8 @@ export function FeatureTile({
       >
         {icon}
       </NeonIconBox>
-      <h3 className="text-lg font-outfit font-bold text-white mb-2">{title}</h3>
-      <p className="text-sm text-slate-300 leading-relaxed">{description}</p>
+      <h3 className="text-lg font-outfit font-bold text-slate-900 mb-1.5">{title}</h3>
+      <p className="text-sm text-slate-600 leading-relaxed">{description}</p>
     </GlassSurface>
   );
 }
