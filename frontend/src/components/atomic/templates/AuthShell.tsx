@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import ZenBackground from "@/components/quantum/zen-background";
 import { GlassSurface } from "../atoms";
 
 interface AuthShellProps {
