@@ -16,7 +16,7 @@ function DashboardFallback() {
 
 export default function DashboardPage() {
   return (
-    <PageShell withZenParticles mainClassName="container px-4">
+    <PageShell mainClassName="container px-4">
       <Suspense fallback={<DashboardFallback />}>
         <Dashboard />
       </Suspense>
