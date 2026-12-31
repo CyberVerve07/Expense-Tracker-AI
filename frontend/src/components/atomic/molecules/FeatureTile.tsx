@@ -19,9 +19,9 @@ export function FeatureTile({
   preview,
 }: FeatureTileProps) {
   return (
-    <GlassSurface interactive radius="3xl" className="p-6 flex flex-col justify-between bg-[#F8FAFC]/70">
+    <GlassSurface interactive radius="3xl" className="p-6 flex flex-col justify-between bg-[#FFFDF9]">
       {preview ? (
-        <div className="mb-6 rounded-2xl bg-slate-100/80 border border-slate-200/80 p-4 overflow-hidden">
+        <div className="mb-6 rounded-2xl bg-[#F3EDE2] border border-[#E2D9C8] p-4 overflow-hidden">
           {preview}
         </div>
       ) : (

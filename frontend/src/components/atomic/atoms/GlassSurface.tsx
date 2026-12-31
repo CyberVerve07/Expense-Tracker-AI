@@ -25,9 +25,9 @@ export function GlassSurface({
   return (
     <div
       className={cn(
-        "glass-card border-slate-200/90",
+        "glass-card border-[#E2D9C8] bg-[#FFFDF9]",
         radiusMap[radius],
-        interactive && "hover:border-blue-300 hover:shadow-[0_12px_32px_-8px_rgba(37,99,235,0.12)] transition-all duration-300",
+        interactive && "hover:border-[#C7B99E] hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-8px_rgba(28,25,23,0.10)] transition-all duration-200",
         className
       )}
     >

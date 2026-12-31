@@ -40,16 +40,16 @@ export default function Header() {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-        className="pointer-events-auto flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_8px_30px_rgba(15,23,42,0.08)]"
+        className="pointer-events-auto flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFFDF9]/95 backdrop-blur-md border border-[#E2D9C8] shadow-[0_8px_28px_rgba(28,25,23,0.08)]"
       >
         <Link href="/" className="flex items-center gap-2 mr-3">
-          <div className="p-2 rounded-full bg-blue-600 text-white shadow-sm">
+          <div className="p-2 rounded-full bg-[#1C1917] text-[#FAF7F2] shadow-sm">
             <Sparkles className="h-4 w-4" />
           </div>
-          <span className="font-outfit font-bold tracking-tight text-slate-900 hidden sm:inline-block">
+          <span className="font-outfit font-bold tracking-tight text-stone-900 hidden sm:inline-block">
             AI Tracker
           </span>
-          <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+          <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
             2027
           </span>
         </Link>

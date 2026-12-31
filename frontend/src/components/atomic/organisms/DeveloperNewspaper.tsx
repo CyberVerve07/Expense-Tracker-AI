@@ -111,7 +111,7 @@ export function DeveloperNewspaper() {
   return (
     <div className="w-full max-w-6xl mx-auto space-y-8">
       {/* Editorial Masthead */}
-      <GlassSurface className="p-6 md:p-8 bg-white">
+      <GlassSurface className="p-6 md:p-8 bg-[#FFFDF9] border-[#E2D9C8]">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3">
             <AuroraBadge tone="cyan" className="normal-case tracking-normal font-semibold">

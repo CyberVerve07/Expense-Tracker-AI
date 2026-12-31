@@ -402,7 +402,7 @@ export default function CalendarView() {
 
       {/* Main Grid Section */}
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
-        <Card className="bg-white overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+        <Card className="bg-[#FFFDF9] overflow-hidden rounded-3xl border border-[#E2D9C8] shadow-sm">
           <CardContent className="p-4 md:p-6">
             <div className="mb-4 grid grid-cols-7 gap-2 text-center">
               {["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((day) => (

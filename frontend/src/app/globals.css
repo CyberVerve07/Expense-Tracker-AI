@@ -4,35 +4,38 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-    --card: 210 40% 98%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 221 83% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 45%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 84% 60%;
+    --background: 38 38% 97%;
+    --foreground: 24 10% 10%;
+    --card: 40 50% 99%;
+    --card-foreground: 24 10% 10%;
+    --popover: 40 50% 99%;
+    --popover-foreground: 24 10% 10%;
+    --primary: 221 75% 48%;
+    --primary-foreground: 40 50% 99%;
+    --secondary: 37 32% 92%;
+    --secondary-foreground: 24 10% 10%;
+    --muted: 37 32% 92%;
+    --muted-foreground: 25 8% 38%;
+    --accent: 37 32% 92%;
+    --accent-foreground: 24 10% 10%;
+    --destructive: 0 74% 48%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 53%;
-    --chart-1: 221 83% 53%;
-    --chart-2: 160 84% 39%;
-    --chart-3: 262 83% 58%;
+    --border: 36 24% 84%;
+    --input: 36 24% 84%;
+    --ring: 221 75% 48%;
+    --chart-1: 221 75% 48%;
+    --chart-2: 152 65% 36%;
+    --chart-3: 28 80% 48%;
     --chart-4: 38 92% 50%;
-    --chart-5: 340 82% 52%;
+    --chart-5: 340 75% 50%;
     --radius: 0.75rem;
 
-    --neon-cyan: 221 83% 53%;
-    --neon-purple: 262 83% 58%;
-    --neon-magenta: 340 82% 52%;
+    --cream-canvas: #FAF7F2;
+    --cream-surface: #FFFDF9;
+    --cream-inset: #F3EDE2;
+    --cream-border: #E2D9C8;
+    --ink-primary: #1C1917;
+    --ink-secondary: #57534E;
   }
   .dark {
     --background: 224 47% 5%;
@@ -75,15 +78,16 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[#FAF7F2] text-[#1C1917] selection:bg-amber-200/70 selection:text-stone-900;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
 @layer utilities {
   .glass-card {
-    background: #ffffff;
-    @apply border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-4px_rgba(15,23,42,0.06)];
+    background-color: #FFFDF9;
+    border: 1px solid #E2D9C8;
+    box-shadow: 0 2px 6px rgba(28, 25, 23, 0.04), 0 12px 28px -8px rgba(28, 25, 23, 0.07);
   }
 
   .glass-card:not(.fixed) {
@@ -95,16 +99,21 @@
     content: none;
   }
 
+  .cream-inset {
+    background-color: #F3EDE2;
+    border: 1px solid #E2D9C8;
+  }
+
   .neon-glow-cyan {
-    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 8px 20px -4px rgba(29, 78, 216, 0.28);
   }
 
   .neon-glow-purple {
-    box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.35);
+    box-shadow: 0 8px 20px -4px rgba(180, 83, 9, 0.25);
   }
 
   .text-gradient-cyan {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#1D4ED8] via-[#4338CA] to-[#B45309];
   }
 
   .animate-pulse-slow {
@@ -117,12 +126,12 @@
   }
 
   .mesh-gradient {
-    background-color: #f8fafc;
+    background-color: #FAF7F2;
     background-image:
-      radial-gradient(ellipse 75% 40% at 50% 0%, rgba(37, 99, 235, 0.08) 0%, transparent 70%),
-      linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-    background-size: 100% 100%, 40px 40px, 40px 40px;
+      radial-gradient(ellipse 80% 45% at 50% 0%, rgba(245, 158, 11, 0.07) 0%, transparent 65%),
+      linear-gradient(to right, rgba(28, 25, 23, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 25, 23, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 36px 36px, 36px 36px;
   }
 
   .shimmer {
