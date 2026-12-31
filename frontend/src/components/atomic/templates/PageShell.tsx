@@ -2,18 +2,15 @@
 
 import type { ReactNode } from "react";
 import Header from "@/components/layout/header";
-import ZenBackground from "@/components/quantum/zen-background";
 import { cn } from "@/lib/utils";
 
 interface PageShellProps {
   children: ReactNode;
-  withZenParticles?: boolean;
   mainClassName?: string;
 }
 
 export function PageShell({
   children,
-  withZenParticles = false,
   mainClassName,
 }: PageShellProps) {
   return (
