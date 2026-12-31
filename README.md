@@ -43,27 +43,43 @@ Lumina Ledger transforms personal finance, daily planning, and wellness tracking
 
 ### Prerequisites
 - **Node.js 20+** and **npm**
-- **Firebase** project credentials & **Groq / Gemini API key**
-- *(Optional)* **Docker Desktop** for containerized deployment
+- **Java 21+** and **Maven 3.9+** (or **Docker Desktop**)
+- **PostgreSQL 16+** (automatically provisioned when using `docker compose up`)
+- **Groq / Gemini API key** (for AI analysis features)
 
-### Local Development
+### Option A: Full Stack with Docker Compose (Recommended)
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/Expense-Tracker-AI.git
-   cd Expense-Tracker-AI
+Run PostgreSQL 16, Spring Boot (`auth-service` with Flyway migrations), and Next.js (`frontend`) together:
+
+```powershell
+docker compose up --build
+```
+
+- Frontend: [http://localhost:3000](http://localhost:3000)
+- Spring Boot Auth & API: [http://localhost:8080](http://localhost:8080)
+
+### Option B: Local Development
+
+1. **Start PostgreSQL** and create database `lumina_auth` (Flyway runs `V1` and `V2` migrations automatically on boot).
+
+2. **Start Spring Boot Auth & Persistence Service (`auth-service`)**:
+   ```powershell
+   cd auth-service
+   mvn spring-boot:run
+   ```
+   *(Override `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`, `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` via environment variables as needed.)*
+
+3. **Configure Frontend Environment Variables**:
+   Create `frontend/.env.local`:
+   ```env
+   NEXT_PUBLIC_AUTH_API_URL=http://localhost:8080
+   GEMINI_API_KEY=your-gemini-key
+   GROQ_API_KEY=your-groq-key
    ```
 
-2. **Install dependencies**
-   ```bash
+4. **Install dependencies & run Next.js**:
+   ```powershell
    npm install
-   ```
-
-3. **Configure environment variables**
-   Create `frontend/.env.local` with your Firebase and AI API keys (`GEMINI_API_KEY`, `GROQ_API_KEY`, and `NEXT_PUBLIC_FIREBASE_*`).
-
-4. **Start the development server**
-   ```bash
    npm run dev
    ```
    Open [http://localhost:3000](http://localhost:3000) in your browser.
