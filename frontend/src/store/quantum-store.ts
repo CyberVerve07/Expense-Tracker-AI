@@ -3,6 +3,14 @@ import { persist } from 'zustand/middleware';
 import { AuthUser } from '@/lib/auth/spring-auth';
 import { saveUserData } from '@/lib/firebase/db';
 import { INITIAL_NEWSPAPER_ARTICLES, NewsArticle } from '@/lib/newspaper-data';
+import {
+  createBackendArticle,
+  createBackendExpense,
+  deleteBackendArticle,
+  deleteBackendExpense,
+  fetchBackendArticles,
+  fetchBackendExpenses,
+} from '@/lib/api/backend-sync';
 
 export interface Expense {
   id: string;
@@ -48,6 +56,7 @@ interface QuantumState {
   setAuth: (user: AuthUser | null, token: string | null) => void;
   logout: () => void;
   syncToCloud: () => Promise<void>;
+  hydrateFromBackend: (token: string) => Promise<void>;
   setCloudData: (data: { expenses: Expense[], goals: Goal[], userProfile?: UserProfile }) => void;
   addArticle: (article: Omit<NewsArticle, 'id'>) => void;
   deleteArticle: (id: string) => void;
@@ -98,9 +107,35 @@ export const useQuantumStore = create<QuantumState>()(
         }
       },
 
+      hydrateFromBackend: async (token) => {
+        try {
+          const [remoteExpenses, remoteArticles] = await Promise.all([
+            fetchBackendExpenses(token),
+            fetchBackendArticles(token),
+          ]);
+          set((state) => {
+            const seenArticleIds = new Set<string>();
+            const mergedArticles = [...remoteArticles, ...INITIAL_NEWSPAPER_ARTICLES].filter(
+              (a) => {
+                if (seenArticleIds.has(a.id)) return false;
+                seenArticleIds.add(a.id);
+                return true;
+              }
+            );
+            return {
+              expenses: remoteExpenses.length > 0 ? remoteExpenses : state.expenses,
+              articles: remoteArticles.length > 0 ? mergedArticles : state.articles,
+            };
+          });
+        } catch (e) {
+          console.error("Failed to hydrate from Spring Boot backend", e);
+        }
+      },
+
       addExpense: (expense) => {
+        const tempId = Date.now().toString();
         set((state) => {
-          const newExpense = { ...expense, id: Date.now().toString() };
+          const newExpense = { ...expense, id: tempId };
           const newXp = state.userProfile.xp + 10;
           const newLevel = Math.floor(newXp / 100) + 1;
           const newTier = getTier(newLevel);
@@ -109,6 +144,16 @@ export const useQuantumStore = create<QuantumState>()(
             userProfile: { xp: newXp, level: newLevel, tier: newTier }
           };
         });
+        const { token } = get();
+        if (token) {
+          createBackendExpense(token, expense)
+            .then((saved) => {
+              set((state) => ({
+                expenses: state.expenses.map((e) => (e.id === tempId ? saved : e)),
+              }));
+            })
+            .catch((e) => console.error("Backend expense create failed", e));
+        }
         get().syncToCloud();
       },
       
@@ -116,6 +161,12 @@ export const useQuantumStore = create<QuantumState>()(
         set((state) => ({
           expenses: state.expenses.filter((e) => e.id !== id),
         }));
+        const { token } = get();
+        if (token && id.includes("-")) {
+          deleteBackendExpense(token, id).catch((e) =>
+            console.error("Backend expense delete failed", e)
+          );
+        }
         get().syncToCloud();
       },
 
@@ -165,22 +216,41 @@ export const useQuantumStore = create<QuantumState>()(
 
       toggleZenMode: () => set((state) => ({ zenMode: !state.zenMode })),
 
-      addArticle: (article) =>
+      addArticle: (article) => {
+        const tempId = `devnews-${Date.now()}`;
         set((state) => {
-          const newArticle: NewsArticle = { ...article, id: `devnews-${Date.now()}` };
+          const newArticle: NewsArticle = { ...article, id: tempId };
           const newXp = state.userProfile.xp + 15;
           const newLevel = Math.floor(newXp / 100) + 1;
           return {
             articles: [newArticle, ...state.articles],
             userProfile: { xp: newXp, level: newLevel, tier: getTier(newLevel) },
           };
-        }),
+        });
+        const { token } = get();
+        if (token) {
+          createBackendArticle(token, article)
+            .then((saved) => {
+              set((state) => ({
+                articles: state.articles.map((a) => (a.id === tempId ? saved : a)),
+              }));
+            })
+            .catch((e) => console.error("Backend article create failed", e));
+        }
+      },
 
-      deleteArticle: (id) =>
+      deleteArticle: (id) => {
         set((state) => ({
           articles: state.articles.filter((a) => a.id !== id),
           bookmarkedArticleIds: state.bookmarkedArticleIds.filter((b) => b !== id),
-        })),
+        }));
+        const { token } = get();
+        if (token && !id.startsWith("devnews-")) {
+          deleteBackendArticle(token, id).catch((e) =>
+            console.error("Backend article delete failed", e)
+          );
+        }
+      },
 
       toggleBookmarkArticle: (id) =>
         set((state) => {
