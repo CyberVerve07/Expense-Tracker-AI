@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS users (
+    id UUID PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    name VARCHAR(255) NOT NULL,
+    password_hash VARCHAR(255),
+    avatar_url VARCHAR(1024),
+    provider VARCHAR(32) NOT NULL DEFAULT 'LOCAL',
+    provider_id VARCHAR(255),
+    role VARCHAR(32) NOT NULL DEFAULT 'USER',
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_users_email ON users (email);
