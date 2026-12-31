@@ -1,0 +1,28 @@
+CREATE TABLE IF NOT EXISTS articles (
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title VARCHAR(500) NOT NULL,
+    summary TEXT NOT NULL,
+    content TEXT NOT NULL,
+    category VARCHAR(64) NOT NULL,
+    author VARCHAR(255) NOT NULL,
+    published_date VARCHAR(32) NOT NULL,
+    read_time VARCHAR(64) NOT NULL,
+    tags VARCHAR(500) NOT NULL DEFAULT '',
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_articles_user_id ON articles (user_id);
+
+CREATE TABLE IF NOT EXISTS expenses (
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    merchant VARCHAR(255) NOT NULL,
+    amount DOUBLE PRECISION NOT NULL,
+    currency VARCHAR(16) NOT NULL DEFAULT '₹',
+    category VARCHAR(128) NOT NULL,
+    expense_date VARCHAR(32) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_expenses_user_id ON expenses (user_id);
