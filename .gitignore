@@ -62,3 +62,8 @@ GoogleService-Info.plist
 Thumbs.db
 desktop.ini
 
+# Java / Spring Boot
+auth-service/target/
+auth-service/data/
+*.tsbuildinfo
+
