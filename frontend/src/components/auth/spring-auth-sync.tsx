@@ -11,6 +11,7 @@ export default function SpringAuthSync() {
   const setAuth = useQuantumStore((state) => state.setAuth);
   const logout = useQuantumStore((state) => state.logout);
   const setCloudData = useQuantumStore((state) => state.setCloudData);
+  const hydrateFromBackend = useQuantumStore((state) => state.hydrateFromBackend);
 
   // Verify persisted JWT against Spring Boot /api/auth/me
   useEffect(() => {
@@ -21,6 +22,7 @@ export default function SpringAuthSync() {
       .then((verifiedUser) => {
         if (!cancelled) {
           setAuth(verifiedUser, token);
+          hydrateFromBackend(token);
         }
       })
       .catch(() => {
@@ -32,7 +34,7 @@ export default function SpringAuthSync() {
     return () => {
       cancelled = true;
     };
-  }, [token, setAuth, logout]);
+  }, [token, setAuth, logout, hydrateFromBackend]);
 
   // Optional Firestore data sync keyed by Spring Boot user ID
   useEffect(() => {
